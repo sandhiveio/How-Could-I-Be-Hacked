@@ -1,0 +1,53 @@
+[
+  {
+    "case_id": "vyber07-ci-workflow",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "Vyber07/cyber-security",
+      "entry": "software-supply-chain",
+      "url": "https://huggingface.co/datasets/Vyber07/cyber-security/blob/main/devsecops__real_devsecops_expansion.jsonl",
+      "supporting_reference": "https://github.com/ossf/scorecard/blob/main/docs/checks.md#pinned-dependencies"
+    },
+    "surface": "GitHub Actions workflow and CI supply chain",
+    "hint": "A workflow change updates third-party Actions or job permissions.",
+    "candidate": {
+      "id": "review-pinning-and-permissions",
+      "text": "Review each changed third-party Action for a full commit SHA. Check effective workflow and job permissions against the operations each job needs. Confirm that the normal build and tests still pass with the intended permissions."
+    }
+  },
+  {
+    "case_id": "vyber07-session-logout",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "Vyber07/cyber-security",
+      "entry": "session-management",
+      "url": "https://huggingface.co/datasets/Vyber07/cyber-security/blob/main/security-code/security-code__real_secure_coding_expansion.jsonl",
+      "supporting_reference": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+    },
+    "surface": "Server-side session management and logout",
+    "hint": "A logout change affects invalidation of an individual session in an application that supports multiple active sessions.",
+    "candidate": {
+      "id": "review-session-invalidation",
+      "text": "Verify that logout invalidates the selected session on the server. Under a single-session logout policy, an independent active session should still authorize an ordinary request."
+    }
+  },
+  {
+    "case_id": "vyber07-api-error-response",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "Vyber07/cyber-security",
+      "entry": "error-handling",
+      "url": "https://huggingface.co/datasets/Vyber07/cyber-security/blob/main/security-code/security-code__real_secure_coding_expansion.jsonl",
+      "supporting_reference": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html"
+    },
+    "surface": "API error handling and diagnostic logging",
+    "hint": "A shared API error handler changes how failures become client responses and log events.",
+    "candidate": {
+      "id": "review-error-response-boundary",
+      "text": "Verify that an expected service failure returns the documented status and a correlation ID, with internal diagnostics confined to the operator log. Confirm that the ID can locate the diagnostic event and that a normal request still returns its documented response."
+    }
+  }
+]

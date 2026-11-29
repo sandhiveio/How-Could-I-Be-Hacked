@@ -200,8 +200,24 @@ def bake(case_path, library, denied=()):
             "search_entries": len(records)}
 
 
-def search(library, query, limit=10, include_synthetic=False, *, mechanism=None):
+def reference_results(library, tokens, limit):
+    path = Path(library) / "references" / "vyber07.json"
+    if not tokens or limit <= 0 or not path.is_file():
+        return []
+    matches = []
+    for record in read(path):
+        searchable = " ".join((record["hint"], record["surface"], record["candidate"]["text"]))
+        words = set(re.findall(r"[^\W_]{3,}", searchable.casefold()))
+        score = sum(token.casefold() in words for token in tokens)
+        if score:
+            matches.append({"retrieval_score": score, **record})
+    return sorted(matches, key=lambda record: -record["retrieval_score"])[:limit]
+
+
+def search(library, query, limit=10, include_synthetic=False, *, mechanism=None, source=None):
     tokens = list(dict.fromkeys(re.findall(r"[^\W_]{3,}", query, re.UNICODE)))[:40]
+    if source == "vyber07":
+        return reference_results(library, tokens, limit)
     if mechanism is not None:
         mechanism = " ".join(mechanism.casefold().split())
     if not tokens and not mechanism:
@@ -226,6 +242,8 @@ def search(library, query, limit=10, include_synthetic=False, *, mechanism=None)
             result.append({"retrieval_score": -relevance, **record})
             if len(result) >= limit:
                 break
+    if not mechanism:
+        result.extend(reference_results(library, tokens, limit - len(result)))
     return result
 
 
@@ -238,6 +256,7 @@ def main():
     s = sub.add_parser("search")
     s.add_argument("--library", required=True); s.add_argument("--query", default="")
     s.add_argument("--mechanism", help="Exact tag on a reviewed defensive step")
+    s.add_argument("--source", choices=("vyber07",), help="Search only the external reference cases")
     s.add_argument("--limit", type=int, default=10); s.add_argument("--include-synthetic", action="store_true")
     args = p.parse_args()
     if args.command == "bake":
@@ -246,12 +265,14 @@ def main():
             raise ValueError("deny-file must be a JSON array of nonempty strings")
         result = bake(args.case, args.library, denied)
     else:
+        if args.source and (args.mechanism is not None or not args.query.strip()):
+            p.error("--source requires --query and cannot be combined with --mechanism")
         if not 1 <= args.limit <= 100:
             raise ValueError("limit must be between 1 and 100")
         if not args.query.strip() and not (args.mechanism or "").strip():
             p.error("search requires --query or --mechanism")
         result = search(args.library, args.query, args.limit, args.include_synthetic,
-                        mechanism=args.mechanism)
+                        mechanism=args.mechanism, source=args.source)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

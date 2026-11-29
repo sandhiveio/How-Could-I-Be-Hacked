@@ -159,6 +159,16 @@ Keep target reports, raw source, secrets and identity mappings outside the distr
 Do not bake private assessments directly: anonymous corpus export has a separate strict schema
 and producer workflow. Never embed credentials in skill files or generated artifacts.
 
+## Source attribution in examples
+
+When preparing a public library step, identify any external material that inspired the
+hypothesis or provided background. Use the existing step text for that context and the
+observation summary for what was actually checked and observed. Credit and link the public
+primary source when the citation preserves case anonymity and meets the source's reuse terms.
+Keep identifying source details, exact private revisions, internal links and raw evidence in
+the private case record. If required attribution would identify an anonymous case, choose
+another source or omit the affected material from the public export.
+
 ## Iteration and step validation
 
 For trajectory search, vulnerability investigation or extending a test suite, follow

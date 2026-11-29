@@ -5,6 +5,8 @@
 Each link opens the anonymized case context. The last column counts the recorded investigation
 steps. You can inspect their evidence and decisions with the [trajectory command](skills/how-could-i-be-hacked/references/workflow.md).
 
+[Vyber07 reference cases](skills/how-could-i-be-hacked/library/references/vyber07.json) cover CI workflow permissions and dependency pinning, single-session logout, and API error handling.
+
 | Case | Review focus | Steps |
 | --- | --- | ---: |
 | [SQL injection in EXPLAIN options](skills/how-could-i-be-hacked/library/cases/case-00bfea1eea0547a49214fd10f10b0e46/case.json) | Validation of database-specific query options | 2 |
