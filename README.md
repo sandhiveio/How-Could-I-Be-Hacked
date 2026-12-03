@@ -9,30 +9,36 @@ and what still needs checking.
 **159 investigation and review steps across 59 anonymized cases.** Local search and reports
 run with Python and SQLite. **No API key required.**
 
-[**Review a PR**](#quickstart) · [**See example report**](skills/how-could-i-be-hacked/references/example-pr-report.md)
+[**Review a PR**](#quickstart) · [**See example report**](skills/how-could-i-be-hacked/references/example-pr-report.md) · [**See example PR comment**](skills/how-could-i-be-hacked/references/example-pr-report.md#example-pr-comment)
 
 ## Example PR review
 
-ItsDangerous PR #442 added two tests for a change that rejects unexpected keyword arguments. A case from the library prompted the agent to compare the original code with the proposed fix across 12 combinations of serializer, keyword, and input type.
-
-The original code accepted the unexpected arguments in all 12 combinations. The fix rejected them in all 12.
-
-The library helped the reviewer verify that the fix held beyond the two examples in the PR, including when callers passed bytes instead of text.
+ItsDangerous PR #442 added **two tests** for unexpected keyword arguments. A case from the
+library expanded them into **12 comparisons** across serializer, keyword, and input type.
+The proposed fix rejected the unexpected arguments in all 12. All 104 control observations
+matched across the original and proposed revisions.
 
 [Read the full review](skills/how-could-i-be-hacked/references/example-pr-report.md)
 
 ## Quickstart
 
-Install with the [Skills CLI](https://github.com/vercel-labs/skills#install-a-skill).
+Clone this repository from GitHub. Keep the checkout alongside the project you want to review.
+You need Git and Python 3.10+ with SQLite FTS5.
 
 ```sh
-npx skills add sandhiveio/How-Could-I-Be-Hacked --skill how-could-i-be-hacked
+git clone https://github.com/sandhiveio/How-Could-I-Be-Hacked.git
 ```
 
-Open the branch you want to review in your coding agent and paste this prompt.
+Open the branch you want to review in your coding agent. Give it the absolute path to
+[`skills/how-could-i-be-hacked/SKILL.md`](skills/how-could-i-be-hacked/SKILL.md) inside the
+clone. If your agent limits file access to its workspace, include the clone in its workspace.
+Replace `<path-to-clone>` in this prompt with the clone's absolute path.
 
-> Use $how-could-i-be-hacked to review this branch against `main`. Show what you checked beyond
-> the existing tests, what needs fixing before merge, and what’s still unverified.
+> Read `<path-to-clone>/skills/how-could-i-be-hacked/SKILL.md` and use it to review this branch
+> against `main`. Show what you checked beyond the existing tests, what needs fixing before
+> merge, and what’s still unverified.
+
+To get the latest library snapshot, run `git pull --ff-only` from the cloned repository.
 
 ## How it works
 
@@ -42,7 +48,7 @@ Open the branch you want to review in your coding agent and paste this prompt.
 4. **Report the results.** Show which checks the library added, what blocks merge, and what remains unchecked.
 
 SandHive reviews a daily selection of public GitHub code and turns useful checks into anonymized
-cases. Update the skill to get the latest library snapshot.
+cases.
 
 [Workflow diagram](assets/illustrations/investigation-workflow.svg) · [Investigation map](assets/illustrations/investigation-cover.svg)
 
@@ -75,12 +81,9 @@ python skills/how-could-i-be-hacked/scripts/corpus.py search --library skills/ho
 
 ### CLI and report format
 
-Use `python scripts/toolkit.py stats` to check the installed snapshot or
-`python scripts/toolkit.py verify` to check its integrity.
+Use `python skills/how-could-i-be-hacked/scripts/toolkit.py stats` to check the installed snapshot or
+`python skills/how-could-i-be-hacked/scripts/toolkit.py verify` to check its integrity.
 [Command reference](skills/how-could-i-be-hacked/references/workflow.md) · [Report format](skills/how-could-i-be-hacked/references/report-format.md) · [Library format](skills/how-could-i-be-hacked/library/README.md)
-
-For manual setup, copy the full repository into your agent’s skills directory under
-`how-could-i-be-hacked`, or point your agent at [SKILL.md](skills/how-could-i-be-hacked/SKILL.md).
 
 [Offline iteration protocol](skills/how-could-i-be-hacked/references/iteration.md) · [Library publication audit](skills/how-could-i-be-hacked/references/workflow.md#publication-audit)
 

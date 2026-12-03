@@ -97,6 +97,24 @@ Snapshot: <identity and inventory; these counts do not measure security coverage
 <Assessment, source decisions, commands, outputs and reusable tests.>
 ```
 
+## Paste-ready PR comment
+
+When a user asks for a PR comment or a paste-ready summary, use the full review as the source.
+Include the reviewed head, the scope, the observed result, and the unresolved limits. Name the
+coverage added by the library in one sentence. If no additional check ran, say so. Include any
+merge blocker or required follow-up. Link the full report or evidence when the PR reader has
+access to it. Use commit-pinned links for shared source and omit local paths and raw logs.
+
+```markdown
+**Security review — <approve | request changes | incomplete> for `<head SHA>`**
+
+- **Scope** — <changed behavior and paths reviewed>.
+- **Beyond existing tests** — <what the library added and the observed outcome>.
+- **Follow-up** — <blockers, required tests, or material limits>.
+
+<Link to the full report or shareable evidence, when available.>
+```
+
 ## Self-contained findings
 
 A finding should be understandable and reproducible using its own description and linked

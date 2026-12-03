@@ -111,6 +111,9 @@ functional observations visibly identified. Give each finding sufficient conditi
 reproduction, impact, severity or priority rationale, correction, and change attribution.
 Keep the complete source trace and commands in the evidence detail or JSON. Prepare shared
 reports with pinned source links and portable evidence paths as described in the format.
+When the user asks for a PR comment or a paste-ready summary, use the
+[PR comment template](references/report-format.md#paste-ready-pr-comment) with the recorded
+review results. Draft it in the response for the author to copy.
 Recommend acceptance for the reviewed scope and revision after the required checks and tests
 pass and the library has informed an additional executed check. Explain an inconclusive run
 or an applicability gap with the evidence needed to finish it.

@@ -72,3 +72,17 @@ The local matrix covered finite synthetic inputs. Other Python versions, operati
 downstream applications, and third-party subclasses were outside this review. The selected
 library steps supplied general regression and comparison designs for this Python keyword
 contract. The recommendation applies to the checks and revision shown above.
+
+## Example PR comment
+
+```markdown
+**Security review — approve within scope for `fb1004e`**
+
+- **Scope** — unexpected keyword handling in untimed loading on Windows CPython 3.12.14.
+- **Beyond existing tests** — a library case expanded two PR tests into 12 comparisons.
+  The reviewed revision rejected unexpected keywords in all 12. All 104 controls matched
+  across revisions, and all 299 upstream tests passed.
+- **Follow-up** — other runtimes and downstream callers remain outside the reviewed scope.
+
+[Full review](https://github.com/sandhiveio/How-Could-I-Be-Hacked/blob/main/skills/how-could-i-be-hacked/references/example-pr-report.md)
+```
