@@ -49,5 +49,39 @@
       "id": "review-error-response-boundary",
       "text": "Verify that an expected service failure returns the documented status and a correlation ID, with internal diagnostics confined to the operator log. Confirm that the ID can locate the diagnostic event and that a normal request still returns its documented response."
     }
+  },
+  {
+    "case_id": "vyber07-container-provenance",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "Vyber07/cyber-security",
+      "entry": "container-pipeline",
+      "url": "https://huggingface.co/datasets/Vyber07/cyber-security/blob/main/devsecops__real_devsecops_expansion.jsonl",
+      "supporting_reference": "https://slsa.dev/spec/v1.2/verifying-artifacts"
+    },
+    "surface": "Container deployment approval and build provenance",
+    "hint": "A deployment pipeline changes how it selects a container image and verifies its build attestation.",
+    "candidate": {
+      "id": "review-deployed-image-provenance",
+      "text": "Check that the deployment gate verifies the provenance signature and trusted builder identity, and that its subject digest matches the exact image selected for deployment. An approved image with matching provenance should still pass."
+    }
+  },
+  {
+    "case_id": "vyber07-audit-log-retention",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "Vyber07/cyber-security",
+      "entry": "forensic-readiness",
+      "url": "https://huggingface.co/datasets/Vyber07/cyber-security/blob/main/blue-team__real_blue_team_expansion.jsonl",
+      "supporting_reference": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html#disposal-of-logs"
+    },
+    "surface": "Audit log retention and forensic readiness",
+    "hint": "A log storage change modifies retention or archival settings for security audit events.",
+    "candidate": {
+      "id": "review-audit-retention-window",
+      "text": "Check that active and archived audit logs remain readable by authorized investigators for the required retention window and expire according to policy. Use synthetic events on either side of the retention cutoff and confirm that recent audit events remain searchable."
+    }
   }
 ]
