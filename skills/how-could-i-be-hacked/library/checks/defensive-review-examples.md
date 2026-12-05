@@ -390,3 +390,15 @@ a name with a literal table separator as controls.
 In the OpenCode review, the baseline failed the new rendering assertions. The repaired
 copy passed all 22 tests, and the same suite passed after applying the repair to a fresh
 snapshot. The suite result covers the local generator and its tests.
+
+## Preserve the saved configuration when resuming work
+
+An interrupted job should resume with its saved job type and report format. Verify that
+the resume path validates both against the saved configuration before continuing. Use a
+matching configuration as the recovery control and verify that resuming saves exactly one
+report. Check that retrieving an already completed job still returns its saved result.
+
+In the OpenCode review, both configuration assertions failed on the baseline. After the
+repair, both assertions and the recovery control passed in the working copy and on a
+fresh snapshot with the repair applied. The full repaired suite recorded 547 passes and
+22 skips.
