@@ -51,6 +51,10 @@ Use `corpus.py search --library library --mechanism "path containment" --limit 5
 reviewed steps by a specific mechanism. Add `--query` to rank matching tagged steps by text.
 Steps without tags remain accessible through text search. Equal text scores use a stable order.
 
+When changing the library or ranking, optionally run the
+[offline retrieval evaluation](retrieval-evaluation.md) against the previous and current
+snapshots to see which expected steps and distractors moved in the top five.
+
 ## Publication audit
 
 For each source case in a publication, retain its existing anonymous ID and step count in the

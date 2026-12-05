@@ -1,0 +1,89 @@
+[
+  {
+    "id": "account-identity",
+    "query": "normalized account identity lockout counter",
+    "expected_step": "case-c8fc66ccf2d440e3be2947fa8e645302/iteration-0001",
+    "distractor_steps": ["case-c8fc66ccf2d440e3be2947fa8e645302/iteration-0002"]
+  },
+  {
+    "id": "account-identity-paraphrase",
+    "query": "failed sign in aliases share one attempt counter",
+    "expected_step": "case-c8fc66ccf2d440e3be2947fa8e645302/iteration-0001",
+    "distractor_steps": ["case-c8fc66ccf2d440e3be2947fa8e645302/iteration-0002"]
+  },
+  {
+    "id": "group-claim-provenance",
+    "query": "oidc group claim provenance identity provider membership",
+    "expected_step": "case-1392ecdfbe2744d59acddd5bb54bc0d7/iteration-0001",
+    "distractor_steps": ["case-04fad4b46561488bbf37094f98092b45/iteration-0001"]
+  },
+  {
+    "id": "group-claim-provenance-paraphrase",
+    "query": "configured group requires provider attestation",
+    "expected_step": "case-1392ecdfbe2744d59acddd5bb54bc0d7/iteration-0001",
+    "distractor_steps": ["case-04fad4b46561488bbf37094f98092b45/iteration-0001"]
+  },
+  {
+    "id": "sort-and-filter-policy",
+    "query": "sort direction filter operator allowlist",
+    "expected_step": "case-5186db661bde48a4b7b6e120c220807e/iteration-0002",
+    "distractor_steps": ["case-5186db661bde48a4b7b6e120c220807e/iteration-0003"]
+  },
+  {
+    "id": "sort-and-filter-policy-paraphrase",
+    "query": "list endpoint rejects unsupported ordering and filtering options",
+    "expected_step": "case-5186db661bde48a4b7b6e120c220807e/iteration-0002",
+    "distractor_steps": ["case-5186db661bde48a4b7b6e120c220807e/iteration-0003"]
+  },
+  {
+    "id": "retention-policy-refresh",
+    "query": "effective retention policy cleanup batch",
+    "expected_step": "case-fa5eb743793f4657956df0b70f12ec9e/iteration-0001",
+    "distractor_steps": ["case-39aef9b172ae403da6e796a4b755c352/iteration-0001"]
+  },
+  {
+    "id": "retention-policy-missing",
+    "query": "skip deletion when owner retention rule is missing",
+    "expected_step": "case-fa5eb743793f4657956df0b70f12ec9e/iteration-0002",
+    "distractor_steps": ["case-39aef9b172ae403da6e796a4b755c352/iteration-0001"]
+  },
+  {
+    "id": "import-identifier-ownership",
+    "query": "trusted import idempotency deduplication identifiers",
+    "expected_step": "case-e523aee460254c2d8137fcb125a78e6c/iteration-0001",
+    "distractor_steps": ["case-91c305520511418684a92f3ecdd93b40/iteration-0001"]
+  },
+  {
+    "id": "import-retry-behavior",
+    "query": "retrying trusted records preserves duplicate suppression",
+    "expected_step": "case-e523aee460254c2d8137fcb125a78e6c/iteration-0002",
+    "distractor_steps": ["case-a99312de3fbb49aba9133e32cb5e60e7/iteration-0002"]
+  },
+  {
+    "id": "session-audit-lineage",
+    "query": "session audit lineage parent event identifiers",
+    "expected_step": "case-91c305520511418684a92f3ecdd93b40/iteration-0001",
+    "distractor_steps": ["case-e523aee460254c2d8137fcb125a78e6c/iteration-0001"]
+  },
+  {
+    "id": "session-reset-isolation",
+    "query": "reset one client session without changing another session",
+    "expected_step": "case-91c305520511418684a92f3ecdd93b40/iteration-0002",
+    "distractor_steps": ["case-e523aee460254c2d8137fcb125a78e6c/iteration-0001"]
+  },
+  {
+    "id": "configuration-copy-redaction",
+    "query": "oidc diagnostic config copy client secret redaction",
+    "expected_step": "case-04fad4b46561488bbf37094f98092b45/iteration-0001",
+    "distractor_steps": ["case-1392ecdfbe2744d59acddd5bb54bc0d7/iteration-0001"]
+  },
+  {
+    "id": "configuration-copy-redaction-paraphrase",
+    "query": "mask identity provider secrets while keeping live settings intact",
+    "expected_step": "case-04fad4b46561488bbf37094f98092b45/iteration-0001",
+    "distractor_steps": [
+      "case-1392ecdfbe2744d59acddd5bb54bc0d7/iteration-0001",
+      "case-c8fc66ccf2d440e3be2947fa8e645302/iteration-0001"
+    ]
+  }
+]

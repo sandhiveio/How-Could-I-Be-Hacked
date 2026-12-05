@@ -40,6 +40,25 @@ assessment and pins the installed library's SQLite SHA-256 and inventory. Fill `
 validation. A PR assessment needs both revision arguments. Repository mode supports a scoped
 review even when the target has no Git history.
 
+### Optional PR impact map
+
+Use an impact map if the diff changes behavior shared across modules or leaves its callers
+unclear. Start from the pinned diff base and head. List the changed symbols and interfaces
+in the review scope, then follow direct callers, affected consumers, and existing tests.
+Check registrations, configuration, or generated bindings where they determine which
+implementation runs. Inspect the base when a caller or contract was moved or removed.
+
+Use local symbol search and source navigation. An installed tool such as Graphify can provide
+candidate edges from a local code-only graph. Keep generated files in the private workspace,
+associate the graph with the revision it describes, and check any edge relied on in source.
+Dynamic dispatch and configuration may require manual tracing. Continue with local symbol
+search when a graph is unavailable.
+
+In the private assessment, record the changed symbol, affected entry point or consumer,
+source locations, nearest test, and any unresolved link that affects the review scope.
+Use the map to choose what to read and which guarantees to search for in the library.
+For a small, well-understood change, trace the relevant paths directly.
+
 ## Save retrieval and decisions
 
 ```sh

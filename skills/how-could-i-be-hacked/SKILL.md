@@ -38,6 +38,8 @@ resolve its actual diff base and reviewed head to full commit IDs, identify the 
 revision/build, and follow [review scope and evidence reporting](references/review.md).
 Read the changed code and the callers, policy, storage, and tests needed to establish its
 behavior. Track how each finding relates to the change, including pre-existing issues.
+For cross-module changes, consider an [impact map](references/review.md#optional-pr-impact-map)
+before library retrieval to identify affected consumers and existing tests.
 For a PR, follow the [merge recommendation contract](references/pr-decision.md). Identify the
 changed security guarantees and define required checks for this scope. Use applicable library
 steps to design additional assertions and controls, and explain the coverage added beyond
@@ -66,6 +68,9 @@ may inform several checks. Label checks originating in local analysis explicitly
 4. Compare several applicable alternatives, including historical rejected hypotheses.
    Source scores are not probabilities. Only the selected source candidate has its observation;
    unexecuted siblings are not refuted. Source outcomes cannot prove a new vulnerability.
+
+When maintaining the library or its search, use the optional
+[offline retrieval evaluation](references/retrieval-evaluation.md) to compare ranked results.
 
 ## Review code and add checks
 
