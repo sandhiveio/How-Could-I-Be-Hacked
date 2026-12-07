@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Persisted case type validation",
+  "context": {
+    "hint": "Saved session configuration consistency.",
+    "surface": "A runner resumes a saved session using persisted configuration and local report state.",
+    "assumptions": [
+      "Use synthetic inputs and disposable local fixtures."
+    ]
+  },
+  "mechanism_tags": [
+    "persisted case type validation"
+  ],
+  "review": {
+    "invariant": "Persisted case type validation holds for the documented inputs and output boundary.",
+    "verification": "Resume a fixture with matching inputs and verify that conflicting case types are rejected before work resumes."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The baseline accepted a conflicting case type. The repaired regression rejected it."
+  },
+  "lineage": {
+    "case_id": "case-171ad66b791a43a99d44ca0cf4777cde",
+    "iteration_id": "iteration-0001",
+    "previous_iteration_id": null
+  }
+}

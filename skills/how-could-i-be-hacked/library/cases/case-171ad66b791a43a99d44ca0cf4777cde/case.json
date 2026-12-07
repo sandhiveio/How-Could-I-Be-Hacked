@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "case-171ad66b791a43a99d44ca0cf4777cde",
+  "kind": "defensive_case",
+  "title": "Saved session configuration consistency",
+  "hint": "Saved session configuration consistency.",
+  "surface": "A runner resumes a saved session using persisted configuration and local report state.",
+  "assumptions": [
+    "Use synthetic inputs and disposable local fixtures."
+  ]
+}

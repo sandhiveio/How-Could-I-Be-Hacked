@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Request decoding error isolation",
+  "context": {
+    "hint": "Local service request validation.",
+    "surface": "A browser-facing local service manages data and decodes paths.",
+    "assumptions": [
+      "Use synthetic inputs and disposable local fixtures."
+    ]
+  },
+  "mechanism_tags": [
+    "request decoding error isolation"
+  ],
+  "review": {
+    "invariant": "Request decoding error isolation holds for the documented inputs and output boundary.",
+    "verification": "Verify that invalid encodings return a request error and that a subsequent ordinary request still succeeds."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The baseline terminated on malformed path encoding. The repaired targeted regression checked request rejection and continued service."
+  },
+  "lineage": {
+    "case_id": "case-a3d595c411924b69befba981a31b6e7f",
+    "iteration_id": "iteration-0002",
+    "previous_iteration_id": "iteration-0001"
+  }
+}

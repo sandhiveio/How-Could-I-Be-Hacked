@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Protocol record boundaries",
+  "context": {
+    "hint": "External metadata output boundaries.",
+    "surface": "An application consumes external identifiers and displays or transmits external text.",
+    "assumptions": [
+      "Use synthetic inputs and disposable local fixtures."
+    ]
+  },
+  "mechanism_tags": [
+    "protocol record boundaries"
+  ],
+  "review": {
+    "invariant": "Protocol record boundaries holds for the documented inputs and output boundary.",
+    "verification": "Check that a supplied text field cannot create more than one protocol record. Preserve valid values."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The local regression verified rejection of invalid field separators after repair."
+  },
+  "lineage": {
+    "case_id": "case-2ded9b3ac06c43208e1bea572007f0f6",
+    "iteration_id": "iteration-0003",
+    "previous_iteration_id": "iteration-0002"
+  }
+}

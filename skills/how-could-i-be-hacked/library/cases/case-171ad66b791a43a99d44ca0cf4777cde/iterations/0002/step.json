@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Report representation consistency",
+  "context": {
+    "hint": "Saved session configuration consistency.",
+    "surface": "A runner resumes a saved session using persisted configuration and local report state.",
+    "assumptions": [
+      "Use synthetic inputs and disposable local fixtures."
+    ]
+  },
+  "mechanism_tags": [
+    "report representation consistency"
+  ],
+  "review": {
+    "invariant": "Report representation consistency holds for the documented inputs and output boundary.",
+    "verification": "Check that saved report representation is validated when reopening a session and that the matching configuration still works."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The baseline accepted a representation mismatch. After repair, the full suite reported 547 passes and 22 skips."
+  },
+  "lineage": {
+    "case_id": "case-171ad66b791a43a99d44ca0cf4777cde",
+    "iteration_id": "iteration-0002",
+    "previous_iteration_id": "iteration-0001"
+  }
+}

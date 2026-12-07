@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Export filename containment",
+  "context": {
+    "hint": "Import and export boundaries.",
+    "surface": "A desktop analysis tool finds input files and exports generated reports.",
+    "assumptions": [
+      "Use synthetic inputs and disposable local fixtures."
+    ]
+  },
+  "mechanism_tags": [
+    "export filename containment"
+  ],
+  "review": {
+    "invariant": "Export filename containment holds for the documented inputs and output boundary.",
+    "verification": "Verify that generated files remain in the selected output directory and ordinary prefixes still work."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The repaired regressions verified the output boundary, including on a fresh copy with the repair applied."
+  },
+  "lineage": {
+    "case_id": "case-b6f860c2c78549bdb8d2bc6010df829e",
+    "iteration_id": "iteration-0002",
+    "previous_iteration_id": "iteration-0001"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Return destination validation",
+  "context": {
+    "hint": "Authentication return destination policy.",
+    "surface": "An authentication flow accepts a return destination and resolves it for browser navigation.",
+    "assumptions": [
+      "Use synthetic inputs and disposable local fixtures."
+    ]
+  },
+  "mechanism_tags": [
+    "return destination validation"
+  ],
+  "review": {
+    "invariant": "Return destination validation holds for the documented inputs and output boundary.",
+    "verification": "Compare valid local navigation with disallowed destinations and verify that the policy uses the effective browser destination."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The focused baseline failed two destination-policy controls. All five focused checks passed after repair."
+  },
+  "lineage": {
+    "case_id": "case-3fa069dcaf7e4d9595e18f57f68ff3f6",
+    "iteration_id": "iteration-0001",
+    "previous_iteration_id": null
+  }
+}

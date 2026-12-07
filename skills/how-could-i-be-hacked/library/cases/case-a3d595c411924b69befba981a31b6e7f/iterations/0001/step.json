@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Local write authorization",
+  "context": {
+    "hint": "Local service request validation.",
+    "surface": "A browser-facing local service manages data and decodes paths.",
+    "assumptions": [
+      "Use synthetic inputs and disposable local fixtures."
+    ]
+  },
+  "mechanism_tags": [
+    "local write authorization"
+  ],
+  "review": {
+    "invariant": "Local write authorization holds for the documented inputs and output boundary.",
+    "verification": "Use local fixtures to verify that requests outside the configured origin policy leave stored data intact and authorized requests still work."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The baseline accepted a disallowed write. The repaired targeted checks verified policy enforcement."
+  },
+  "lineage": {
+    "case_id": "case-a3d595c411924b69befba981a31b6e7f",
+    "iteration_id": "iteration-0001",
+    "previous_iteration_id": null
+  }
+}

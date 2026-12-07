@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "case-2ded9b3ac06c43208e1bea572007f0f6",
+  "kind": "defensive_case",
+  "title": "External metadata output boundaries",
+  "hint": "External metadata output boundaries.",
+  "surface": "An application consumes external identifiers and displays or transmits external text.",
+  "assumptions": [
+    "Use synthetic inputs and disposable local fixtures."
+  ]
+}

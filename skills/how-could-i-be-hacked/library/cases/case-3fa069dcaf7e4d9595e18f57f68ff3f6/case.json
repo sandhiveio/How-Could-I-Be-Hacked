@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "case-3fa069dcaf7e4d9595e18f57f68ff3f6",
+  "kind": "defensive_case",
+  "title": "Authentication return destination policy",
+  "hint": "Authentication return destination policy.",
+  "surface": "An authentication flow accepts a return destination and resolves it for browser navigation.",
+  "assumptions": [
+    "Use synthetic inputs and disposable local fixtures."
+  ]
+}

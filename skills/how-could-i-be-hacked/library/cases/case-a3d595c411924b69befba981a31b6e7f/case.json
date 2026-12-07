@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "case-a3d595c411924b69befba981a31b6e7f",
+  "kind": "defensive_case",
+  "title": "Local service request validation",
+  "hint": "Local service request validation.",
+  "surface": "A browser-facing local service manages data and decodes paths.",
+  "assumptions": [
+    "Use synthetic inputs and disposable local fixtures."
+  ]
+}

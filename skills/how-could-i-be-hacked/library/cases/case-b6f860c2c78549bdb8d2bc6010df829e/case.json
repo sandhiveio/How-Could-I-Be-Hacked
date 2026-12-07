@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "case-b6f860c2c78549bdb8d2bc6010df829e",
+  "kind": "defensive_case",
+  "title": "Import and export boundaries",
+  "hint": "Import and export boundaries.",
+  "surface": "A desktop analysis tool finds input files and exports generated reports.",
+  "assumptions": [
+    "Use synthetic inputs and disposable local fixtures."
+  ]
+}
