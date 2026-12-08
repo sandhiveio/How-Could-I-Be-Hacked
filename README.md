@@ -2,6 +2,8 @@
 
 **Security checks from across GitHub for the PR you’re about to ship.**
 
+[**Visit the HCI website**](https://hci.sandhive.io/) · Free skill and early access to PR monitoring
+
 Your coding agent adapts security checks from real open-source reviews to your PR diff and runs
 them locally. The report shows what those checks covered beyond your test suite, what passed,
 and what still needs checking.
