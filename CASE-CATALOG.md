@@ -82,3 +82,4 @@ assertion, and a generalized source observation. For a compact walkthrough, open
 | [Saved session configuration consistency](skills/how-could-i-be-hacked/library/cases/case-171ad66b791a43a99d44ca0cf4777cde/case.json) | A runner resumes a saved session using persisted configuration and local report state. | 2 |
 | [Authentication return destination policy](skills/how-could-i-be-hacked/library/cases/case-3fa069dcaf7e4d9595e18f57f68ff3f6/case.json) | An authentication flow accepts a return destination and resolves it for browser navigation. | 2 |
 | [Import and export boundaries](skills/how-could-i-be-hacked/library/cases/case-b6f860c2c78549bdb8d2bc6010df829e/case.json) | A desktop analysis tool finds input files and exports generated reports. | 3 |
+| [Canonical hostname policy before fetching](skills/how-could-i-be-hacked/library/cases/case-e68cefdc4264499885d13694a3534bf0/case.json) | Apply outbound hostname policy before transport | 2 |

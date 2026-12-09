@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "case-e68cefdc4264499885d13694a3534bf0",
+  "kind": "defensive_case",
+  "title": "Canonical hostname policy before fetching",
+  "hint": "Apply outbound hostname policy to canonical hostnames before transport.",
+  "surface": "A page capture service accepts a URL and retrieves it under an outbound destination policy.",
+  "assumptions": [
+    "Use synthetic hostnames and a recording transport."
+  ]
+}

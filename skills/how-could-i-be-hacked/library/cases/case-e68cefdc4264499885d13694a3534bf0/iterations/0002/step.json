@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Enforce hostname policy before transport",
+  "context": {
+    "hint": "Apply outbound hostname policy to canonical hostnames before transport.",
+    "surface": "A page capture service accepts a URL and retrieves it under an outbound destination policy.",
+    "assumptions": [
+      "Use synthetic hostnames and a recording transport."
+    ]
+  },
+  "mechanism_tags": [
+    "outbound transport guard"
+  ],
+  "review": {
+    "invariant": "A denied destination never reaches the transport.",
+    "verification": "Use a recording transport to assert zero calls for denied destinations and verify that accepted controls proceed."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The repaired local check recorded no fetch for the denied destination. The broader suite passed 45 of 47 tests. Both failures were also observed on the baseline."
+  },
+  "lineage": {
+    "case_id": "case-e68cefdc4264499885d13694a3534bf0",
+    "iteration_id": "iteration-0002",
+    "previous_iteration_id": "iteration-0001"
+  }
+}
