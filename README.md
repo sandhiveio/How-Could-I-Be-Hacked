@@ -99,3 +99,13 @@ SandHive’s original skill, scripts, documentation, and library materials are a
 ## Contact
 
 [SandHive on GitHub](https://github.com/sandhiveio) · [SandHive website](https://sandhive.io) · [@sandhive on Telegram](https://t.me/sandhive)
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=sandhiveio%2Fhow-could-i-be-hacked&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=sandhiveio/how-could-i-be-hacked&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=sandhiveio/how-could-i-be-hacked&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=sandhiveio/how-could-i-be-hacked&type=date&legend=top-left" />
+ </picture>
+</a>
