@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Check credential isolation and same-origin compatibility",
+  "context": {
+    "hint": "Keep SDK credentials within their authorized origin across redirects.",
+    "surface": "An SDK attaches authentication headers to outbound HTTP requests.",
+    "assumptions": [
+      "Use local HTTP fixtures and synthetic credentials."
+    ]
+  },
+  "mechanism_tags": [
+    "sdk redirect credential policy"
+  ],
+  "review": {
+    "invariant": "A redirect to another origin removes SDK credentials while ordinary same-origin redirects preserve intended headers.",
+    "verification": "Use local HTTP fixtures to verify credential handling at both destinations and confirm that ordinary content headers are preserved."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The baseline failed the cross-origin check and passed the same-origin control. Both passed after repair."
+  },
+  "lineage": {
+    "case_id": "case-81415367f3b14a1d9535e031e11fb954",
+    "iteration_id": "iteration-0001",
+    "previous_iteration_id": null
+  }
+}

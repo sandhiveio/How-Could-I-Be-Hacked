@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Check credential isolation throughout a redirect chain",
+  "context": {
+    "hint": "Keep SDK credentials within their authorized origin across redirects.",
+    "surface": "An SDK attaches authentication headers to outbound HTTP requests.",
+    "assumptions": [
+      "Use local HTTP fixtures and synthetic credentials."
+    ]
+  },
+  "mechanism_tags": [
+    "redirect chain credential isolation"
+  ],
+  "review": {
+    "invariant": "Once removed at an origin boundary, SDK credentials stay absent from subsequent requests outside their authorized origin.",
+    "verification": "Record headers at each local test server and check that subsequent hops remain credential-free."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "All three targeted tests and the transport suite passed after repair. Two machine-identity failures in the full suite also occurred on the baseline. Live TLS and race-detector coverage remained unavailable."
+  },
+  "lineage": {
+    "case_id": "case-81415367f3b14a1d9535e031e11fb954",
+    "iteration_id": "iteration-0002",
+    "previous_iteration_id": "iteration-0001"
+  }
+}

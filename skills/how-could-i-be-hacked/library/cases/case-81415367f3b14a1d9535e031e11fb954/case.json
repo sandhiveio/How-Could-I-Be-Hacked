@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "case-81415367f3b14a1d9535e031e11fb954",
+  "kind": "defensive_case",
+  "title": "SDK credential policy across redirect hops",
+  "hint": "Keep SDK credentials within their authorized origin across redirects.",
+  "surface": "An SDK attaches authentication headers to outbound HTTP requests.",
+  "assumptions": [
+    "Use local HTTP fixtures and synthetic credentials."
+  ]
+}
