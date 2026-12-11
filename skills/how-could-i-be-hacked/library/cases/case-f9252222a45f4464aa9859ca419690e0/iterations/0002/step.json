@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Keep external identifiers within the API route contract",
+  "context": {
+    "hint": "Validate external values at the outbound request boundary.",
+    "surface": "An application fetches remote images and uses external identifiers to look up records through a fixed API.",
+    "assumptions": [
+      "Use synthetic inputs and local recording transports."
+    ]
+  },
+  "mechanism_tags": [
+    "api identifier validation"
+  ],
+  "review": {
+    "invariant": "A record lookup validates external identifiers against its route contract before issuing a request.",
+    "verification": "Check a valid record identifier and values outside the documented format. Verify that valid input reaches the expected route and rejected input produces no call."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The repaired targeted suite passed all 44 checks. The full suite reported 449 passes and three skips, including on a fresh working copy with the repair applied."
+  },
+  "lineage": {
+    "case_id": "case-f9252222a45f4464aa9859ca419690e0",
+    "iteration_id": "iteration-0002",
+    "previous_iteration_id": "iteration-0001"
+  }
+}

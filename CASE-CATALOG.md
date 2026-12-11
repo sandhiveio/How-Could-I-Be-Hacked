@@ -84,3 +84,4 @@ assertion, and a generalized source observation. For a compact walkthrough, open
 | [Import and export boundaries](skills/how-could-i-be-hacked/library/cases/case-b6f860c2c78549bdb8d2bc6010df829e/case.json) | A desktop analysis tool finds input files and exports generated reports. | 3 |
 | [Canonical hostname policy before fetching](skills/how-could-i-be-hacked/library/cases/case-e68cefdc4264499885d13694a3534bf0/case.json) | Apply outbound hostname policy before transport | 2 |
 | [SDK credential policy across redirect hops](skills/how-could-i-be-hacked/library/cases/case-81415367f3b14a1d9535e031e11fb954/case.json) | Preserve same-origin behavior and isolate credentials across redirect chains | 2 |
+| [Outbound image and API request validation](skills/how-could-i-be-hacked/library/cases/case-f9252222a45f4464aa9859ca419690e0/case.json) | Validate image URLs and API identifiers before dispatch | 2 |

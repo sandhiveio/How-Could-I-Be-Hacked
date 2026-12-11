@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "case-f9252222a45f4464aa9859ca419690e0",
+  "kind": "defensive_case",
+  "title": "Outbound image and API request validation",
+  "hint": "Validate external values at the outbound request boundary.",
+  "surface": "An application fetches remote images and uses external identifiers to look up records through a fixed API.",
+  "assumptions": [
+    "Use synthetic inputs and local recording transports."
+  ]
+}
