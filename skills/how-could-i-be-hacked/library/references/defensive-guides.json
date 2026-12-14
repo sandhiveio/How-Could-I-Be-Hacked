@@ -1,0 +1,34 @@
+[
+  {
+    "case_id": "owasp-session-cookie-attributes",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "OWASP Cheat Sheet Series",
+      "entry": "Session cookie attributes",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#cookies"
+    },
+    "surface": "HTTPS session cookie configuration",
+    "hint": "A change to session middleware affects how browser session cookies are issued.",
+    "candidate": {
+      "id": "review-session-cookie-attributes",
+      "text": "Inspect the Set-Cookie headers from ordinary sign-in and session renewal over HTTPS. Confirm Secure and HttpOnly on the session cookie and an explicit SameSite policy that fits the application. Confirm that ordinary signed-in navigation still succeeds."
+    }
+  },
+  {
+    "case_id": "openssf-default-branch-protection",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "OpenSSF Scorecard",
+      "entry": "Branch protection",
+      "url": "https://github.com/ossf/scorecard/blob/main/docs/checks.md#branch-protection"
+    },
+    "surface": "Default branch protection and repository rulesets",
+    "hint": "A repository configuration change affects the rules that apply to merges into the default branch.",
+    "candidate": {
+      "id": "review-default-branch-protection",
+      "text": "Review the effective rules for the default branch. Confirm that required reviews and status checks still apply and that bypass grants match the documented release policy. Verify that a pull request that meets the policy remains eligible to merge."
+    }
+  }
+]

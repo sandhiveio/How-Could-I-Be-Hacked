@@ -7,6 +7,9 @@ steps. You can inspect their evidence and decisions with the [trajectory command
 
 [Vyber07 reference cases](skills/how-could-i-be-hacked/library/references/vyber07.json) cover CI workflow permissions and dependency pinning, single-session logout, API error handling, container build provenance, and audit log retention.
 
+[OWASP and OpenSSF reference cases](skills/how-could-i-be-hacked/library/references/defensive-guides.json)
+cover session cookie attributes and default branch protection.
+
 | Case | Review focus | Steps |
 | --- | --- | ---: |
 | [SQL injection in EXPLAIN options](skills/how-could-i-be-hacked/library/cases/case-00bfea1eea0547a49214fd10f10b0e46/case.json) | Validation of database-specific query options | 2 |
