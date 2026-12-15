@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Validate destinations before mount dispatch",
+  "context": {
+    "hint": "Verify that generated recovery mount destinations remain under the configured root.",
+    "surface": "A recovery utility generates mount arguments from imported filesystem configuration.",
+    "assumptions": [
+      "Inspect generated arguments using synthetic configuration and a mock mount runner."
+    ]
+  },
+  "mechanism_tags": [
+    "mount destination containment"
+  ],
+  "review": {
+    "invariant": "Every generated mount destination satisfies the configured recovery root boundary.",
+    "verification": "Use a mock mount runner to confirm that a rejected destination produces no mount call and valid entries produce destinations within the recovery root."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The new rejection assertions failed on the baseline and passed after the lexical containment repair. The check inspected generated arguments without executing privileged mounts."
+  },
+  "lineage": {
+    "case_id": "case-c893a2d219af4cc58b8f233abb014261",
+    "iteration_id": "iteration-0001",
+    "previous_iteration_id": null
+  }
+}

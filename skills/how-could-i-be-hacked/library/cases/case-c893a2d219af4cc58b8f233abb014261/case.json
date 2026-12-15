@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "case-c893a2d219af4cc58b8f233abb014261",
+  "kind": "defensive_case",
+  "title": "Recovery mount destination containment",
+  "hint": "Verify that generated recovery mount destinations remain under the configured root.",
+  "surface": "A recovery utility generates mount arguments from imported filesystem configuration.",
+  "assumptions": [
+    "Inspect generated arguments using synthetic configuration and a mock mount runner."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Preserve valid recovery mount destinations",
+  "context": {
+    "hint": "Verify that generated recovery mount destinations remain under the configured root.",
+    "surface": "A recovery utility generates mount arguments from imported filesystem configuration.",
+    "assumptions": [
+      "Inspect generated arguments using synthetic configuration and a mock mount runner."
+    ]
+  },
+  "mechanism_tags": [
+    "mount path compatibility"
+  ],
+  "review": {
+    "invariant": "Valid nested destinations retain their expected location under the recovery root.",
+    "verification": "Compare generated destinations for ordinary nested entries against expected paths and rerun the recovery unit suite."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "All three targeted tests passed. The wider run passed 168 tests with the terminal UI suite excluded. Filesystem link handling and live mounts remained outside verification."
+  },
+  "lineage": {
+    "case_id": "case-c893a2d219af4cc58b8f233abb014261",
+    "iteration_id": "iteration-0002",
+    "previous_iteration_id": "iteration-0001"
+  }
+}
