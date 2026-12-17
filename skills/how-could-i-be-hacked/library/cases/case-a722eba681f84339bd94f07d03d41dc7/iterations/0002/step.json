@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Preserve the first parent relationship",
+  "context": {
+    "hint": "Bounded message threading.",
+    "surface": "A mail service derives conversation relationships from message headers.",
+    "assumptions": [
+      "Use synthetic inputs and local fixtures."
+    ]
+  },
+  "mechanism_tags": [
+    "threading compatibility"
+  ],
+  "review": {
+    "invariant": "The bounded parser preserves the first valid parent identifier used by the thread builder.",
+    "verification": "Compare ordinary short headers and long synthetic headers with the same first identifier. Verify the parent relationship and run the existing threading suite."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The first-parent control and full Go suite passed after repair. The checks concern local thread construction."
+  },
+  "lineage": {
+    "case_id": "case-a722eba681f84339bd94f07d03d41dc7",
+    "iteration_id": "iteration-0002",
+    "previous_iteration_id": "iteration-0001"
+  }
+}

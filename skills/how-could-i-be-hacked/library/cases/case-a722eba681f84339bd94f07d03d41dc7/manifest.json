@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "case_id": "case-a722eba681f84339bd94f07d03d41dc7",
+  "iterations": 2,
+  "artifacts": [
+    {
+      "path": "case.json",
+      "sha256": "660dbaccc3925078fea5414eb6f97a1f82eb99ef3ce87d0113e53749e37c4b63"
+    },
+    {
+      "path": "iterations/0001/step.json",
+      "sha256": "d581bea473ae3ccf2840181e4bfb32134dd219ef621272a00d70bce049d5f031"
+    },
+    {
+      "path": "iterations/0002/step.json",
+      "sha256": "3a44df948d5660e1567982cd33db073dee4e10dd22c43e4d82eaefbf8c4aa8c0"
+    }
+  ]
+}

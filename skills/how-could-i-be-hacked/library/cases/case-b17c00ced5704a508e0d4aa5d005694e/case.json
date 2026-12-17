@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "case-b17c00ced5704a508e0d4aa5d005694e",
+  "kind": "defensive_case",
+  "title": "Package registry override reporting",
+  "hint": "Package registry override reporting.",
+  "surface": "A dependency review CLI parses package-manager arguments and reports registry overrides.",
+  "assumptions": [
+    "Use synthetic inputs and local fixtures."
+  ]
+}

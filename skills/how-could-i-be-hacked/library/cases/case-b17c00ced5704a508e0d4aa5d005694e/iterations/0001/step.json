@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Report recognized registry overrides",
+  "context": {
+    "hint": "Package registry override reporting.",
+    "surface": "A dependency review CLI parses package-manager arguments and reports registry overrides.",
+    "assumptions": [
+      "Use synthetic inputs and local fixtures."
+    ]
+  },
+  "mechanism_tags": [
+    "registry override reporting"
+  ],
+  "review": {
+    "invariant": "The parser reports recognized registry override forms while preserving ordinary arguments.",
+    "verification": "Compare documented override spellings and ordinary command-line controls. Assert that the policy note appears only when the override is present."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The focused parser check failed on the baseline and passed after repair. Both focused parser tests also passed on a fresh patched copy."
+  },
+  "lineage": {
+    "case_id": "case-b17c00ced5704a508e0d4aa5d005694e",
+    "iteration_id": "iteration-0001",
+    "previous_iteration_id": null
+  }
+}

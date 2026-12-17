@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "case-a722eba681f84339bd94f07d03d41dc7",
+  "kind": "defensive_case",
+  "title": "Bounded message threading",
+  "hint": "Bounded message threading.",
+  "surface": "A mail service derives conversation relationships from message headers.",
+  "assumptions": [
+    "Use synthetic inputs and local fixtures."
+  ]
+}

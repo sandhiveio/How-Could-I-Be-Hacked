@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "case-cf05f7b440404657ad780626ac85d926",
+  "kind": "defensive_case",
+  "title": "Data pack URL and range policy",
+  "hint": "Data pack URL and range policy.",
+  "surface": "A data client uses an external index to select data packs and byte ranges.",
+  "assumptions": [
+    "Use synthetic inputs and local fixtures."
+  ]
+}

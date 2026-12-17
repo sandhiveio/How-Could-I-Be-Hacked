@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Constrain requested ranges before dispatch",
+  "context": {
+    "hint": "Data pack URL and range policy.",
+    "surface": "A data client uses an external index to select data packs and byte ranges.",
+    "assumptions": [
+      "Use synthetic inputs and local fixtures."
+    ]
+  },
+  "mechanism_tags": [
+    "byte range validation"
+  ],
+  "review": {
+    "invariant": "Requested byte ranges stay within the documented bounds before the client sends a request.",
+    "verification": "Compare ordinary and out-of-policy range metadata. Verify that invalid ranges produce no outgoing request."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "All four targeted checks and 91 data tests passed after repair. The broader rerun still reported seven failures."
+  },
+  "lineage": {
+    "case_id": "case-cf05f7b440404657ad780626ac85d926",
+    "iteration_id": "iteration-0002",
+    "previous_iteration_id": "iteration-0001"
+  }
+}

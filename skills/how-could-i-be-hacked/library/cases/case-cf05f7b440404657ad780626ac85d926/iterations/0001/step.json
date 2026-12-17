@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Validate pack destinations before fetching",
+  "context": {
+    "hint": "Data pack URL and range policy.",
+    "surface": "A data client uses an external index to select data packs and byte ranges.",
+    "assumptions": [
+      "Use synthetic inputs and local fixtures."
+    ]
+  },
+  "mechanism_tags": [
+    "data pack destination policy"
+  ],
+  "review": {
+    "invariant": "A pack URL must satisfy the configured destination policy before it reaches transport.",
+    "verification": "Use synthetic index entries and a recording transport to compare approved and denied destinations. Verify a normal pack is still accepted."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The repaired targeted checks verified destination validation while preserving the normal pack fixture."
+  },
+  "lineage": {
+    "case_id": "case-cf05f7b440404657ad780626ac85d926",
+    "iteration_id": "iteration-0001",
+    "previous_iteration_id": null
+  }
+}

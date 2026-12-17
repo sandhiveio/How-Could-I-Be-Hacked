@@ -89,3 +89,6 @@ assertion, and a generalized source observation. For a compact walkthrough, open
 | [SDK credential policy across redirect hops](skills/how-could-i-be-hacked/library/cases/case-81415367f3b14a1d9535e031e11fb954/case.json) | Preserve same-origin behavior and isolate credentials across redirect chains | 2 |
 | [Outbound image and API request validation](skills/how-could-i-be-hacked/library/cases/case-f9252222a45f4464aa9859ca419690e0/case.json) | Validate image URLs and API identifiers before dispatch | 2 |
 | [Recovery mount destination containment](skills/how-could-i-be-hacked/library/cases/case-c893a2d219af4cc58b8f233abb014261/case.json) | Validate generated mount destinations and preserve ordinary recovery paths | 2 |
+| [Bounded message threading](skills/how-could-i-be-hacked/library/cases/case-a722eba681f84339bd94f07d03d41dc7/case.json) | A mail service derives conversation relationships from message headers. | 2 |
+| [Package registry override reporting](skills/how-could-i-be-hacked/library/cases/case-b17c00ced5704a508e0d4aa5d005694e/case.json) | A dependency review CLI parses package-manager arguments and reports registry overrides. | 2 |
+| [Data pack URL and range policy](skills/how-could-i-be-hacked/library/cases/case-cf05f7b440404657ad780626ac85d926/case.json) | A data client uses an external index to select data packs and byte ranges. | 2 |

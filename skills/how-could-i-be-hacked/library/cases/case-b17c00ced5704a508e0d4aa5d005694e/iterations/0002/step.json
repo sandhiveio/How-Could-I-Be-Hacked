@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Verify override reporting through the CLI",
+  "context": {
+    "hint": "Package registry override reporting.",
+    "surface": "A dependency review CLI parses package-manager arguments and reports registry overrides.",
+    "assumptions": [
+      "Use synthetic inputs and local fixtures."
+    ]
+  },
+  "mechanism_tags": [
+    "registry cli integration"
+  ],
+  "review": {
+    "invariant": "The CLI exposes the override decision in its report and exit status.",
+    "verification": "Run the CLI with a disposable mock registry and compare the report and exit status with and without a configured override."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The repaired CLI reported the override and retained the clean control. All 279 CLI tests passed when split into batches to stay below the container process limit."
+  },
+  "lineage": {
+    "case_id": "case-b17c00ced5704a508e0d4aa5d005694e",
+    "iteration_id": "iteration-0002",
+    "previous_iteration_id": "iteration-0001"
+  }
+}
