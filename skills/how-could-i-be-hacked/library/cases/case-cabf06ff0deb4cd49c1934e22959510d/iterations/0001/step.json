@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Check declared decoded size before decompression",
+  "context": {
+    "hint": "A document importer accepts compressed data with a declared decoded length and a configured output budget.",
+    "surface": "Document decoding, decompression and output buffering.",
+    "assumptions": [
+      "Use local synthetic documents and a small test budget.",
+      "The format has a decoded-length field and supports streaming decompression."
+    ]
+  },
+  "mechanism_tags": [
+    "declared decoded length",
+    "decompression size limit",
+    "decoder initialization"
+  ],
+  "review": {
+    "invariant": "The importer rejects a declared decoded length above its output budget before creating the decompressor.",
+    "verification": "Under a small test budget, check the declared-length boundary with a decoder stub. Assert that an over-limit declaration produces the documented size error with zero decoder calls and that an ordinary document still round-trips."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The early size-rejection assertion failed in the original decoder and passed on the repaired copy. The ordinary document round-trip passed."
+  },
+  "lineage": {
+    "case_id": "case-cabf06ff0deb4cd49c1934e22959510d",
+    "iteration_id": "iteration-0001",
+    "previous_iteration_id": null
+  }
+}

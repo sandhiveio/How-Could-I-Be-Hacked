@@ -402,3 +402,23 @@ In the OpenCode review, both configuration assertions failed on the baseline. Af
 repair, both assertions and the recovery control passed in the working copy and on a
 fresh snapshot with the repair applied. The full repaired suite recorded 547 passes and
 22 skips.
+
+## Enforce decoded size limits for compressed documents
+
+Check the declared decoded size before initializing the decoder. Enforce the same
+decoded-byte budget as output arrives, and cancel the stream before retaining a chunk
+that would exceed it. Verify both boundaries with a small test budget and keep an
+ordinary document round-trip as a control. The repaired decoder passed all three
+focused tests on a fresh copy. Browser peak-memory and end-to-end checks remain open.
+
+[Inspect the two indexed review steps](../cases/case-cabf06ff0deb4cd49c1934e22959510d/case.json).
+
+## Calculate hash input limits from the complete framing
+
+Derive the maximum byte length for every hash invocation in a signing specification.
+Include domain and context fields, framing bytes and the keyed-hash block where
+applicable. Use integer arithmetic to verify the published message limit against the
+primitive's input limit. The source audit found two declarations that exceeded the
+limit and two keyed-hash declarations that fit exactly.
+
+[Inspect the two indexed review steps](../cases/case-72fe5e2aadfa48bf95c4b7c990593a71/case.json).

@@ -8,7 +8,7 @@ Your coding agent adapts security checks from real open-source reviews to your P
 them locally. The report shows what those checks covered beyond your test suite, what passed,
 and what still needs checking.
 
-**185 investigation and review steps across 71 anonymized cases.** Local search and reports
+**189 investigation and review steps across 73 anonymized cases.** Local search and reports
 run with Python and SQLite. **No API key required.**
 
 [**Review a PR**](#quickstart) · [**See example report**](skills/how-could-i-be-hacked/references/example-pr-report.md) · [**See example PR comment**](skills/how-could-i-be-hacked/references/example-pr-report.md#example-pr-comment)

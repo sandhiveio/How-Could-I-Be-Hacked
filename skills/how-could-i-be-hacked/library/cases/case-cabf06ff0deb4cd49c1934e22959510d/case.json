@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "case-cabf06ff0deb4cd49c1934e22959510d",
+  "kind": "defensive_case",
+  "title": "Decoded size limits for compressed documents",
+  "hint": "A document importer accepts compressed data with a declared decoded length and a configured output budget.",
+  "surface": "Document decoding, decompression and output buffering.",
+  "assumptions": [
+    "Use local synthetic documents and a small test budget.",
+    "The format has a decoded-length field and supports streaming decompression."
+  ]
+}

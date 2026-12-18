@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Bound cumulative output during decompression",
+  "context": {
+    "hint": "A document importer accepts compressed data with a declared decoded length and a configured output budget.",
+    "surface": "Document decoding, decompression and output buffering.",
+    "assumptions": [
+      "Use local synthetic documents and a small test budget.",
+      "The format has a decoded-length field and supports streaming decompression."
+    ]
+  },
+  "mechanism_tags": [
+    "streaming decompression",
+    "decoded byte budget",
+    "decompression cancellation"
+  ],
+  "review": {
+    "invariant": "The importer enforces its decoded-byte budget as output arrives and cancels the stream before retaining a chunk that would exceed the budget.",
+    "verification": "Feed a stub output stream with small fixed chunks. Assert that cumulative decoded bytes stay within the budget, that the importer cancels on overflow and that a complete in-budget document still decodes."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The streaming size-cap assertion failed on the original copy and passed after repair. All three focused tests also passed on a fresh copy with the repair applied. The repaired unit suite passed 153 tests. Browser peak memory and end-to-end behavior were outside the recorded checks."
+  },
+  "lineage": {
+    "case_id": "case-cabf06ff0deb4cd49c1934e22959510d",
+    "iteration_id": "iteration-0002",
+    "previous_iteration_id": "iteration-0001"
+  }
+}

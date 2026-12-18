@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Account for fixed framing in every hash input",
+  "context": {
+    "hint": "A signing specification sets message length limits for hash and keyed-hash operations that add fixed bytes to the message.",
+    "surface": "Specification arithmetic for cryptographic input length limits.",
+    "assumptions": [
+      "Use integer arithmetic over input lengths and the primitive's published limit.",
+      "The audit covers specification bounds and requires no large messages or signing keys."
+    ]
+  },
+  "mechanism_tags": [
+    "hash input length budget",
+    "message length bounds",
+    "fixed prefix bytes"
+  ],
+  "review": {
+    "invariant": "The maximum permitted message fits every underlying hash invocation after all fixed and variable framing bytes are counted.",
+    "verification": "Derive each underlying hash input length from the specification, then evaluate it at the maximum documented message length. Assert that all resulting lengths are within the primitive's whole-byte limit."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "An arithmetic audit of the draft found two declared message bounds that exceeded the underlying hash input limit after the full framing was counted. The result concerns specification arithmetic."
+  },
+  "lineage": {
+    "case_id": "case-72fe5e2aadfa48bf95c4b7c990593a71",
+    "iteration_id": "iteration-0001",
+    "previous_iteration_id": null
+  }
+}

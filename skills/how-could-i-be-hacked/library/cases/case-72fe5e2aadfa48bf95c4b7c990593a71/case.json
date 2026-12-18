@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "case-72fe5e2aadfa48bf95c4b7c990593a71",
+  "kind": "defensive_case",
+  "title": "Hash input length budgets in signing specifications",
+  "hint": "A signing specification sets message length limits for hash and keyed-hash operations that add fixed bytes to the message.",
+  "surface": "Specification arithmetic for cryptographic input length limits.",
+  "assumptions": [
+    "Use integer arithmetic over input lengths and the primitive's published limit.",
+    "The audit covers specification bounds and requires no large messages or signing keys."
+  ]
+}

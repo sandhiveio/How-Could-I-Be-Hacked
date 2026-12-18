@@ -29,4 +29,13 @@ Two additional anonymized cases cover equivalent payment destinations and how he
 receive imported data. The payment review includes regression results on a local working copy.
 The helper-process review records results from an isolated harness.
 
+An anonymized document decoder review checked the declared size before decompression and
+the cumulative decoded size during streaming. All three focused tests passed when the
+repair was applied to a fresh copy. The repaired unit suite passed 153 tests.
+Browser peak-memory and end-to-end checks remain open.
+
+A signing specification audit found two message bounds that exceeded the hash input limit
+after framing was counted. Two keyed-hash bounds checked in the same audit fit exactly.
+The audit evaluated the bounds using integer arithmetic over input lengths.
+
 [Back to How Could I Be Hacked](README.md)
