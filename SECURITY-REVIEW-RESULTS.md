@@ -38,4 +38,9 @@ A signing specification audit found two message bounds that exceeded the hash in
 after framing was counted. Two keyed-hash bounds checked in the same audit fit exactly.
 The audit evaluated the bounds using integer arithmetic over input lengths.
 
+An anonymized desktop widget review checked drag coordinates, click history and
+offscreen text drawing. The coordinate and history regressions failed on the original
+copy and passed after repair. The repaired suite passed 72 tests. Platform-specific
+display backends and multi-monitor geometry were outside the reviewed scope.
+
 [Back to How Could I Be Hacked](README.md)

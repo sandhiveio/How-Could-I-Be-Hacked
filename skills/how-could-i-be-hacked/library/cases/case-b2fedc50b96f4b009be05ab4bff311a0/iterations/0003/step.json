@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Exercise plain-text drawing in an offscreen widget",
+  "context": {
+    "hint": "A desktop widget stores drag coordinates, keeps recent click timestamps, and displays supplied text.",
+    "surface": "Pointer input validation, bounded event state, and plain-text UI rendering.",
+    "assumptions": [
+      "Use synthetic pointer inputs, a deterministic clock and an offscreen renderer.",
+      "The widget stores its position across events and bases click decisions on a threshold within a recent time window."
+    ]
+  },
+  "mechanism_tags": [
+    "offscreen rendering",
+    "plain text drawing",
+    "widget display text"
+  ],
+  "review": {
+    "invariant": "The drawing path accepts supplied display text as literal text and can draw the supported input shapes without raising an exception.",
+    "verification": "Render empty, long, multiline, Unicode and markup-like strings with a local offscreen renderer. Confirm that the renderer finishes, and inspect the drawing call to verify that text is passed to the plain-text API."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "Eight rendering and source checks passed. The offscreen fixtures established successful draws. The source review inspected the text drawing path."
+  },
+  "lineage": {
+    "case_id": "case-b2fedc50b96f4b009be05ab4bff311a0",
+    "iteration_id": "iteration-0003",
+    "previous_iteration_id": "iteration-0002"
+  }
+}

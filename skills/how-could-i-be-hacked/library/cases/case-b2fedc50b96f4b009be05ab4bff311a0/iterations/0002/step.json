@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Bound the click history used for threshold decisions",
+  "context": {
+    "hint": "A desktop widget stores drag coordinates, keeps recent click timestamps, and displays supplied text.",
+    "surface": "Pointer input validation, bounded event state, and plain-text UI rendering.",
+    "assumptions": [
+      "Use synthetic pointer inputs, a deterministic clock and an offscreen renderer.",
+      "The widget stores its position across events and bases click decisions on a threshold within a recent time window."
+    ]
+  },
+  "mechanism_tags": [
+    "bounded click history",
+    "event bookkeeping cap",
+    "sliding window threshold"
+  ],
+  "review": {
+    "invariant": "The widget retains only the recent click timestamps needed to decide whether its configured threshold has been reached.",
+    "verification": "With a deterministic clock and a small threshold, submit a bounded sequence of ordinary events. Assert that the history stays within its cap and the widget still switches state when the threshold is reached."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "The focused bookkeeping check failed on the original copy and passed after repair. The check covered state size and behavior within the test fixture."
+  },
+  "lineage": {
+    "case_id": "case-b2fedc50b96f4b009be05ab4bff311a0",
+    "iteration_id": "iteration-0002",
+    "previous_iteration_id": "iteration-0001"
+  }
+}

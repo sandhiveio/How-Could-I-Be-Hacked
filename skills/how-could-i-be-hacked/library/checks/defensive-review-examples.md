@@ -422,3 +422,14 @@ primitive's input limit. The source audit found two declarations that exceeded t
 limit and two keyed-hash declarations that fit exactly.
 
 [Inspect the two indexed review steps](../cases/case-72fe5e2aadfa48bf95c4b7c990593a71/case.json).
+
+## Validate input and bound state in interactive widgets
+
+Verify that each stored drag coordinate stays finite and that ordinary coordinates
+still clamp to the widget bounds. Retain the click history needed for the current
+threshold decision and check that the cap preserves ordinary state changes.
+Use an offscreen renderer to exercise the plain-text drawing path with empty,
+long, Unicode and multiline strings. The original widget failed both state
+regressions. The repaired suite passed 72 tests, including the offscreen checks.
+
+[Inspect the three indexed review steps](../cases/case-b2fedc50b96f4b009be05ab4bff311a0/case.json).

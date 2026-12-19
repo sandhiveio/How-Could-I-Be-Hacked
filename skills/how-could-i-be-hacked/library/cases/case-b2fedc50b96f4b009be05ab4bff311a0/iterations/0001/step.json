@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "defensive_case",
+  "title": "Keep stored drag coordinates finite",
+  "context": {
+    "hint": "A desktop widget stores drag coordinates, keeps recent click timestamps, and displays supplied text.",
+    "surface": "Pointer input validation, bounded event state, and plain-text UI rendering.",
+    "assumptions": [
+      "Use synthetic pointer inputs, a deterministic clock and an offscreen renderer.",
+      "The widget stores its position across events and bases click decisions on a threshold within a recent time window."
+    ]
+  },
+  "mechanism_tags": [
+    "finite drag coordinates",
+    "nonfinite input validation",
+    "widget position state"
+  ],
+  "review": {
+    "invariant": "Both stored axes remain finite after a drag event. Invalid numeric values fall back to the last valid position, and ordinary coordinates still obey the widget bounds.",
+    "verification": "Check both axes with synthetic non-finite values and finite boundary controls. Assert that the stored position remains usable by the drawing code and that ordinary drags preserve the existing clamping behavior."
+  },
+  "source_observation": {
+    "outcome": "supported",
+    "summary": "Five of thirteen focused checks failed on the original copy. All thirteen passed after the repair validated both axes."
+  },
+  "lineage": {
+    "case_id": "case-b2fedc50b96f4b009be05ab4bff311a0",
+    "iteration_id": "iteration-0001",
+    "previous_iteration_id": null
+  }
+}

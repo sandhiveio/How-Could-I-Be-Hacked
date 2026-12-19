@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "case-b2fedc50b96f4b009be05ab4bff311a0",
+  "kind": "defensive_case",
+  "title": "Input and state limits for interactive widgets",
+  "hint": "A desktop widget stores drag coordinates, keeps recent click timestamps, and displays supplied text.",
+  "surface": "Pointer input validation, bounded event state, and plain-text UI rendering.",
+  "assumptions": [
+    "Use synthetic pointer inputs, a deterministic clock and an offscreen renderer.",
+    "The widget stores its position across events and bases click decisions on a threshold within a recent time window."
+  ]
+}
