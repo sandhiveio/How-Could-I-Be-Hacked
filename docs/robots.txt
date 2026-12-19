@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hci.sandhive.io/sitemap.xml
