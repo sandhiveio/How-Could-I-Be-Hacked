@@ -1,5 +1,7 @@
 <h1><img src="assets/illustrations/sandhive-emblem.jpg" width="40" height="40" alt="SandHive" /> How Could I Be Hacked</h1>
 
+[![README hits](https://hits.sh/github.com/sandhiveio/How-Could-I-Be-Hacked.svg?style=flat&label=README%20hits)](https://hits.sh/github.com/sandhiveio/How-Could-I-Be-Hacked/)
+
 **Security checks from across GitHub for the PR you’re about to ship.**
 
 [**Visit the HCI website**](https://hci.sandhive.io/) · Free skill and early access to PR monitoring
