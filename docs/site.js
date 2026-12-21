@@ -22,3 +22,95 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     reset = setTimeout(() => { button.textContent = 'Copy'; }, 2200);
   });
 }
+
+const reviewed = document.querySelector('#reviewed-projects');
+if (reviewed) {
+  const grid = reviewed.querySelector('.reviewed-grid');
+  const toggle = reviewed.querySelector('[data-review-toggle]');
+  const next = reviewed.querySelector('[data-review-next]');
+  const groups = [
+    { list: reviewed.querySelector('[data-review-websites]'), file: 'reviewed-websites.txt', repo: false },
+    { list: reviewed.querySelector('[data-review-repositories]'), file: 'reviewed-repositories.txt', repo: true },
+  ];
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = false;
+  let hovering = false;
+  let timer;
+  let initialized = false;
+  function syncToggle() { toggle.textContent = paused ? 'Resume' : 'Pause'; }
+  syncToggle();
+
+  function advance() {
+    for (const group of groups) {
+      if (!group.items?.length) continue;
+      const links = Array.from(group.list.querySelectorAll('a'));
+      for (const link of links) {
+        const item = group.items[group.position];
+        group.position = (group.position + 1) % group.items.length;
+        const label = group.repo ? item : item.replace(/^https?:\/\//, '').replace(/\/$/, '');
+        link.href = group.repo ? 'https://github.com/' + item : item;
+        const arrow = document.createElement('span');
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '↗';
+        link.replaceChildren(label + ' ', arrow);
+      }
+    }
+  }
+
+  function schedule() {
+    clearInterval(timer);
+    if (!paused && visible && !document.hidden) {
+      timer = setInterval(() => {
+        if (!hovering && !grid.contains(document.activeElement)) advance();
+      }, 5000);
+    }
+  }
+
+  async function initialize() {
+    if (initialized) return;
+    initialized = true;
+    await Promise.all(groups.map(async group => {
+      try {
+        const response = await fetch(group.file);
+        if (!response.ok) throw new Error('Project list unavailable');
+        const lines = (await response.text()).split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+        group.items = lines.filter(line => {
+          if (group.repo) return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(line);
+          try {
+            const url = new URL(line);
+            return url.protocol === 'https:' && !url.username && !url.password;
+          } catch { return false; }
+        });
+        group.position = Math.floor(Math.random() * group.items.length);
+      } catch {
+        // Keep the initial links usable when a list cannot be loaded.
+      }
+    }));
+    if (groups.some(group => group.items?.length)) {
+      toggle.disabled = false;
+      next.disabled = false;
+      schedule();
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    syncToggle();
+    schedule();
+  });
+  next.addEventListener('click', () => { advance(); schedule(); });
+  grid.addEventListener('pointerenter', () => { hovering = true; });
+  grid.addEventListener('pointerleave', () => { hovering = false; });
+  document.addEventListener('visibilitychange', schedule);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      visible = entries.some(entry => entry.isIntersecting);
+      if (visible) initialize();
+      schedule();
+    }, { rootMargin: '0px', threshold: 0 });
+    observer.observe(reviewed);
+  } else {
+    visible = true;
+    initialize();
+  }
+}
