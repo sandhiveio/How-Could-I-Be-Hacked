@@ -24,7 +24,6 @@
     <nav class="nav" aria-label="Main">
       <a href="skills/how-could-i-be-hacked/">Case library</a>
       <a href="#install">Install</a>
-      <a href="#free-review">Free review</a>
       <a class="nav-plans" href="#plans">Plans</a>
       <a class="nav-out" href="https://github.com/sandhiveio/How-Could-I-Be-Hacked">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
@@ -33,14 +32,14 @@
   <main id="main">
     <section class="hero" id="plans" aria-labelledby="title">
       <div class="wrap">
-        <h1 id="title">Give your AI agent<br>an immune memory.</h1>
-        <p class="lead hero-lead">A growing library of original, previously unpublished security investigations from real software projects. Help your coding agent spot patterns it might otherwise overlook, challenge assumptions, and turn security hypotheses into focused defensive checks.</p>
+        <h1 id="title">Give your coding agent<br>security experience.</h1>
+        <p class="lead hero-lead">When you disable an account, do its existing sessions still work? HCI turns previously unpublished reviews of real projects into checks your agent can apply to your next pull request.</p>
         <div class="product-grid">
           <article class="product product-free" aria-labelledby="free-title">
             <h2 id="free-title">Free Skill</h2>
             <p class="plan-price">$0 <span>forever</span></p>
-            <div class="plan-metric"><strong>74</strong><span>anonymized cases in the free skill</span></div>
-            <p>Give your agent practical security knowledge it can reuse on every authorized review.</p>
+            <div class="plan-metric"><strong>74</strong><span>anonymized cases</span></div>
+            <p>Search cases locally and turn relevant checks into regression tests for your code.</p>
             <ul class="plan-features">
               <li>Daily updates</li>
               <li>Direct coding-agent integration via Skill</li>
@@ -52,38 +51,16 @@
           <article class="product product-full" id="monitor" aria-labelledby="monitor-title">
             <h2 id="monitor-title">Full Library <span class="plan-status">Coming soon</span></h2>
             <p class="plan-price">$5 <span>/ month</span></p>
-            <div class="plan-metric"><strong>5×</strong><span>more cases than the free skill, planned</span></div>
-            <p>More perspectives, richer context, and earlier insight to help your agents reason about unfamiliar risks.</p>
+            <div class="plan-metric"><strong>5×</strong><span>as many cases as the free skill</span></div>
+            <p>Trace each finding back to the project and see which checks supported it.</p>
             <ul class="plan-features">
               <li>Daily updates</li>
-              <li>Agent integration: <strong>MCP, API &amp; Skill</strong></li>
-              <li>Project links and detailed analyses, after safe disclosure</li>
-              <li>New publishable cases <strong>7 days earlier</strong></li>
+              <li>Connect via <strong>MCP, API &amp; Skill</strong></li>
+              <li>Detailed reviews with project links after safe disclosure</li>
+              <li>Get new cases <strong>7 days earlier</strong></li>
             </ul>
             <div class="actions"><a class="button primary" href="mailto:alex@sandhive.io?subject=HCI%20Full%20Library%20early%20access">Request early access <span aria-hidden="true">↗</span></a></div>
           </article>
-        </div>
-        <div class="shared-value"><strong>Built from real investigations, not just public CVE write-ups.</strong><span>Each case captures the reasoning behind a potential risk so your agent can adapt it to your code, rather than start from scratch.</span></div>
-      </div>
-    </section>
-
-    <section class="disclosure" id="free-review" aria-labelledby="free-review-title">
-      <div class="wrap disclosure-grid">
-        <div>
-          <h2 id="free-review-title">Maintaining open source?<br>Get a free security review.</h2>
-          <p>Our AI security agent combines frontier-tier models with a creative reasoning engine to explore potential risk paths in your repository. You get a private email report with security hypotheses and defensive recommendations, without concrete exploits or weaponized payloads.</p>
-          <p>Fix first, publish later. Your report arrives before the investigation is eligible for either library.</p>
-          <a class="button primary" href="mailto:alex@sandhive.io?subject=HCI%20free%20open-source%20review&amp;body=Public%20repository%20URL%3A%20%0A%0AReview%20scope%3A%20%0A%0AI%20maintain%20this%20project%20or%20have%20permission%20to%20request%20its%20review.">Request a free review by email <span aria-hidden="true">↗</span></a>
-          <p class="disclosure-note">For maintainers and authorized contributors. Send a public repository URL and scope; no credentials needed.</p>
-        </div>
-        <div class="disclosure-timeline">
-          <h3>Time to fix, before disclosure.</h3>
-          <ol>
-            <li><span class="day">Day 0</span><div><strong>Private report</strong><p>Potential risk paths and recommendations sent only to your email.</p></div></li>
-            <li><span class="day">Day 3</span><div><strong>Full Library</strong><p>Earliest release, 3 days after your report.</p></div></li>
-            <li><span class="day">Day 10</span><div><strong>Free Skill</strong><p>Earliest anonymized release, 10 days after your report.</p></div></li>
-          </ol>
-          <p class="disclosure-note">We withhold sensitive identifying or actionable details while significant issues remain unresolved, to coordinate safe disclosure.</p>
         </div>
       </div>
     </section>
@@ -91,7 +68,7 @@
     <section class="cases" id="cases" aria-labelledby="cases-title">
       <div class="wrap">
         <h2 id="cases-title">What could this PR break?</h2>
-        <p class="lead">The free skill now includes 74 anonymized cases with 192 investigation and review steps. Explore selected cases below, then check whether the same security guarantee holds in your code.</p>
+        <p class="lead">Explore three examples from the free skill’s 192 review steps.</p>
         <ul class="case-list">
           <li><a href="https://github.com/sandhiveio/How-Could-I-Be-Hacked/blob/main/skills/how-could-i-be-hacked/library/cases/case-47e872f11dcc4421947ad049b5018bf8/case.json">Session revocation <span aria-hidden="true">↗</span></a><p>Disable an account and check whether its existing sessions lose access.</p></li>
           <li><a href="https://github.com/sandhiveio/How-Could-I-Be-Hacked/blob/main/skills/how-could-i-be-hacked/library/cases/case-8febf1af62cd40e6ba9dfea83f4728cd/case.json">Credential redaction <span aria-hidden="true">↗</span></a><p>Check that both the app and its SDK mask credentials in logs.</p></li>
@@ -142,6 +119,10 @@
         </div>
       </div>
     </section>
+
+    <div class="wrap" id="free-review" style="padding-bottom:32px">
+      <a class="button secondary" href="open-source-review/">I maintain an open-source project and want a free security review</a>
+    </div>
 
     <section class="reviewed" id="reviewed-projects" aria-labelledby="reviewed-title">
       <div class="wrap">
