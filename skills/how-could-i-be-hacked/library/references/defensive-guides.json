@@ -96,5 +96,39 @@
       "id": "review-row-security-runtime-role",
       "text": "Use a disposable database with two synthetic tenants and the effective application role, not a migration administrator. Confirm row security is enabled and that the application identity has no unintended owner, superuser or BYPASSRLS exemption. Check both row visibility and write constraints, including attempts to move an owned record to a different tenant. Verify that each tenant can perform intended reads and writes on its own records, while cross-tenant reads and modifications produce no unauthorized data or state change."
     }
+  },
+  {
+    "case_id": "aws-cross-account-role-delegation",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "AWS IAM documentation",
+      "entry": "External IDs for third-party access and confused deputy prevention",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html",
+      "supporting_reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html"
+    },
+    "surface": "AWS STS cross-account role delegation, IAM trust policy and tenant-specific external ID",
+    "hint": "A multi-tenant integration changes customer role onboarding, AssumeRole parameters, or the trust policy for delegated cloud access.",
+    "candidate": {
+      "id": "review-cross-account-role-delegation",
+      "text": "Inspect the effective trust policy for the designated service principal and required customer-specific external ID; confirm there are no alternative allow statements that defeat this condition. In a controlled policy fixture and mocked STS client, verify that the service derives the role ARN and external ID from the authenticated customer's approved configuration rather than arbitrary request fields. Check that missing or mismatched external IDs are denied, while each synthetic customer's approved mapping can obtain only its intended role. Confirm failed onboarding validation leaves no active integration."
+    }
+  },
+  {
+    "case_id": "w3c-webauthn-assertion-validation",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "W3C Web Authentication Level 2",
+      "entry": "Section 7.2 — Verifying an Authentication Assertion",
+      "url": "https://www.w3.org/TR/webauthn-2/#sctn-verifying-assertion",
+      "supporting_reference": "https://www.w3.org/TR/webauthn-2/#sctn-cryptographic-challenges"
+    },
+    "surface": "WebAuthn passkey authentication assertion validation, relying party identity and credential ownership",
+    "hint": "A PR changes passkey authentication, assertion verification options, challenge persistence, or credential lookup.",
+    "candidate": {
+      "id": "review-webauthn-assertion-validation",
+      "text": "Use a local virtual authenticator or controlled verifier fixtures. Check that the server verifies the assertion signature using the registered credential, validates the expected ceremony type, challenge, allowed origin and relying party ID hash, and enforces user presence and required user verification. Confirm the credential resolves to the intended account and the challenge is bound to the active ceremony and cannot be reused after success. Each isolated validation failure must prevent session creation; a fresh valid assertion for an enrolled account must still succeed."
+    }
   }
 ]

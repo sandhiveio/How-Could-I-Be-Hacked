@@ -11,8 +11,9 @@ steps. You can inspect their evidence and decisions with the [trajectory command
 cover session cookie attributes (OWASP), default branch protection (OpenSSF), cache response
 ownership after cancellation (OpenAI incident postmortem), webhook delivery idempotency
 (Stripe developer documentation), OAuth transaction binding (IETF RFC 9700), and row-level
-security under the application database role (PostgreSQL documentation). These are source-attributed
-suggestions, not executed reviews.
+security under the application database role (PostgreSQL documentation), cross-account role
+delegation (AWS IAM documentation), and WebAuthn assertion validation (W3C). These are
+source-attributed suggestions, not executed reviews.
 
 | Case | Review focus | Steps |
 | --- | --- | ---: |
