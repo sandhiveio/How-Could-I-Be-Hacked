@@ -9,8 +9,10 @@ steps. You can inspect their evidence and decisions with the [trajectory command
 
 [Defensive reference cases](skills/how-could-i-be-hacked/library/references/defensive-guides.json)
 cover session cookie attributes (OWASP), default branch protection (OpenSSF), cache response
-ownership after cancellation (OpenAI incident postmortem), and webhook delivery idempotency
-(Stripe developer documentation). These are source-attributed suggestions, not executed reviews.
+ownership after cancellation (OpenAI incident postmortem), webhook delivery idempotency
+(Stripe developer documentation), OAuth transaction binding (IETF RFC 9700), and row-level
+security under the application database role (PostgreSQL documentation). These are source-attributed
+suggestions, not executed reviews.
 
 | Case | Review focus | Steps |
 | --- | --- | ---: |

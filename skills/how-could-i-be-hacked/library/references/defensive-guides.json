@@ -63,5 +63,38 @@
       "id": "review-webhook-delivery-idempotency",
       "text": "Use local signed fixtures and a controllable clock. Verify that invalid signatures and stale deliveries cause no state change, while fresh valid deliveries remain accepted. Deliver the same authenticated event ID sequentially and concurrently, including a retry with a fresh valid signature. Confirm that the intended business effect occurs once, including after a worker restart, and that an independently valid event with a distinct identity is processed normally."
     }
+  },
+  {
+    "case_id": "ietf-oauth-transaction-binding",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "IETF RFC 9700 (BCP 240)",
+      "entry": "Section 2.1.1 — Authorization Code Grant",
+      "url": "https://www.rfc-editor.org/rfc/rfc9700.html#section-2.1.1"
+    },
+    "surface": "OAuth 2.0 authorization code grant, PKCE and browser transaction binding",
+    "hint": "A PR changes OAuth login initiation, callback handling, or storage of transaction-specific PKCE state.",
+    "candidate": {
+      "id": "review-oauth-transaction-binding",
+      "text": "In a local test with a mock authorization server, establish two independent browser login transactions. Confirm that each uses independent PKCE verifier material bound to its originating transaction, with the S256 challenge method. Verify that missing, mismatched or expired transaction state fails closed without creating a session or linking an account. For an OIDC flow using nonce validation, check that the returned nonce matches the protected transaction. Correct callbacks for both independent transactions must still complete normally."
+    }
+  },
+  {
+    "case_id": "postgresql-row-security-runtime-role",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "PostgreSQL documentation",
+      "entry": "Row Security Policies",
+      "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+      "supporting_reference": "https://www.postgresql.org/docs/current/sql-createpolicy.html"
+    },
+    "surface": "PostgreSQL row-level security, tenant isolation and effective runtime database role",
+    "hint": "A migration or deployment change alters row-level policies, table ownership, role grants, or the database connection identity used by a multi-tenant application.",
+    "candidate": {
+      "id": "review-row-security-runtime-role",
+      "text": "Use a disposable database with two synthetic tenants and the effective application role, not a migration administrator. Confirm row security is enabled and that the application identity has no unintended owner, superuser or BYPASSRLS exemption. Check both row visibility and write constraints, including attempts to move an owned record to a different tenant. Verify that each tenant can perform intended reads and writes on its own records, while cross-tenant reads and modifications produce no unauthorized data or state change."
+    }
   }
 ]
