@@ -16,6 +16,15 @@
 
 <link rel="canonical" href="https://hci.sandhive.io/">
 <script defer src="ga4.js"></script>
+  <style>
+    .access-options summary { cursor: pointer; list-style: none; }
+    .access-options summary::-webkit-details-marker { display: none; }
+    .access-options summary::after { content: "+"; }
+    .access-options[open] summary::after { content: "−"; }
+    .access-options p { margin-top: 10px; font-size: .9rem; }
+    .access-options strong { user-select: all; }
+    .access-options .actions { margin-top: 10px; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +68,16 @@
               <li>Detailed reviews with project links after safe disclosure</li>
               <li>Get new cases <strong>7 days earlier</strong></li>
             </ul>
-            <div class="actions"><a class="button primary" href="mailto:alex@sandhive.io?subject=HCI%20Full%20Library%20early%20access">Request early access <span aria-hidden="true">↗</span></a></div>
+            <div class="actions"><details class="access-options">
+              <summary class="button primary">Request early access</summary>
+              <p>Choose where to draft your request, then press Send.</p>
+              <div class="actions">
+                <a class="button" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alex%40sandhive.io&amp;su=HCI%20Full%20Library%20early%20access&amp;body=Please%20add%20me%20to%20the%20HCI%20Full%20Library%20early%20access%20list.">Gmail</a>
+                <a class="button" target="_blank" rel="noopener noreferrer" href="https://outlook.live.com/mail/0/deeplink/compose?to=alex%40sandhive.io&amp;subject=HCI%20Full%20Library%20early%20access&amp;body=Please%20add%20me%20to%20the%20HCI%20Full%20Library%20early%20access%20list.">Outlook</a>
+                <a class="button" href="mailto:alex@sandhive.io?subject=HCI%20Full%20Library%20early%20access&amp;body=Please%20add%20me%20to%20the%20HCI%20Full%20Library%20early%20access%20list.">Mail app</a>
+              </div>
+              <p>Or email <strong>alex@sandhive.io</strong> directly.</p>
+            </details></div>
           </article>
         </div>
       </div>
