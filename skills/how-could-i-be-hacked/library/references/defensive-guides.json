@@ -30,5 +30,38 @@
       "id": "review-default-branch-protection",
       "text": "Review the effective rules for the default branch. Confirm that required reviews and status checks still apply and that bypass grants match the documented release policy. Verify that a pull request that meets the policy remains eligible to merge."
     }
+  },
+  {
+    "case_id": "openai-cache-response-ownership",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "OpenAI incident postmortem",
+      "entry": "March 20, 2023 ChatGPT outage — technical details and mitigation",
+      "url": "https://openai.com/index/march-20-chatgpt-outage/"
+    },
+    "surface": "Asynchronous cache client connection pooling and response ownership",
+    "hint": "A PR changes cancellation, timeout, connection reuse, or cache lookup behavior for account-scoped data.",
+    "candidate": {
+      "id": "review-cache-response-ownership",
+      "text": "Use an isolated test fixture with two synthetic accounts and distinguishable values of the same type. Verify that a canceled or timed-out operation cannot leave an unread response on a reusable pooled connection. Check that account-scoped cache results are rejected or safely refetched when their ownership does not match the authenticated requester. Ordinary uncanceled reads for each account must still return its own value."
+    }
+  },
+  {
+    "case_id": "stripe-webhook-delivery-idempotency",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "Stripe developer documentation",
+      "entry": "Webhook duplicate deliveries and replay protection",
+      "url": "https://docs.stripe.com/webhooks#handle-duplicate-events",
+      "supporting_reference": "https://docs.stripe.com/webhooks#preventing-replay-attacks"
+    },
+    "surface": "Authenticated payment webhooks, retry delivery and durable idempotency",
+    "hint": "A PR changes a webhook signature verifier, delivery acknowledgement, event processing queue, or payment state transition.",
+    "candidate": {
+      "id": "review-webhook-delivery-idempotency",
+      "text": "Use local signed fixtures and a controllable clock. Verify that invalid signatures and stale deliveries cause no state change, while fresh valid deliveries remain accepted. Deliver the same authenticated event ID sequentially and concurrently, including a retry with a fresh valid signature. Confirm that the intended business effect occurs once, including after a worker restart, and that an independently valid event with a distinct identity is processed normally."
+    }
   }
 ]

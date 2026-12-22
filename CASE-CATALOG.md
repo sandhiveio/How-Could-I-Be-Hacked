@@ -7,8 +7,10 @@ steps. You can inspect their evidence and decisions with the [trajectory command
 
 [Vyber07 reference cases](skills/how-could-i-be-hacked/library/references/vyber07.json) cover CI workflow permissions and dependency pinning, single-session logout, API error handling, container build provenance, and audit log retention.
 
-[OWASP and OpenSSF reference cases](skills/how-could-i-be-hacked/library/references/defensive-guides.json)
-cover session cookie attributes and default branch protection.
+[Defensive reference cases](skills/how-could-i-be-hacked/library/references/defensive-guides.json)
+cover session cookie attributes (OWASP), default branch protection (OpenSSF), cache response
+ownership after cancellation (OpenAI incident postmortem), and webhook delivery idempotency
+(Stripe developer documentation). These are source-attributed suggestions, not executed reviews.
 
 | Case | Review focus | Steps |
 | --- | --- | ---: |

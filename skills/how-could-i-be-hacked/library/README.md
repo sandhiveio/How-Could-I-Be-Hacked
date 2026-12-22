@@ -53,6 +53,13 @@ with matching references. To search references directly, run:
 python scripts/corpus.py search --library library --source vyber07 --query 'logout session'
 ```
 
+[Defensive reference cases](references/defensive-guides.json) from security guidance, incident
+postmortems, and vendor documentation use the same `reference_only` status. Search them directly:
+
+```bash
+python scripts/corpus.py search --library library --source defensive-guides --query 'webhook delivery idempotency'
+```
+
 ## Use a retrieved step
 
 1. Read the step's `context.hint` and `assumptions`; decide whether the trust boundary and
