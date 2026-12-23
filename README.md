@@ -26,23 +26,16 @@ matched across the original and proposed revisions.
 
 ## Quickstart
 
-Clone this repository from GitHub. Keep the checkout alongside the project you want to review.
-You need Git and Python 3.10+ with SQLite FTS5.
+Install the free skill from your project directory with one command:
 
 ```sh
-git clone https://github.com/sandhiveio/How-Could-I-Be-Hacked.git
+npx skills add sandhiveio/How-Could-I-Be-Hacked --skill how-could-i-be-hacked -y
 ```
 
-Open the branch you want to review in your coding agent. Give it the absolute path to
-[`skills/how-could-i-be-hacked/SKILL.md`](skills/how-could-i-be-hacked/SKILL.md) inside the
-clone. If your agent limits file access to its workspace, include the clone in its workspace.
-Replace `<path-to-clone>` in this prompt with the clone's absolute path.
+Requires Node.js 22.20+ to install, and Python 3.10+ with SQLite FTS5 for local library searches.
+Then ask your coding agent to use the `how-could-i-be-hacked` skill to review your branch against `main`.
 
-> Read `<path-to-clone>/skills/how-could-i-be-hacked/SKILL.md` and use it to review this branch
-> against `main`. Show what you checked beyond the existing tests, what needs fixing before
-> merge, and what’s still unverified.
-
-To get the latest library snapshot, run `git pull --ff-only` from the cloned repository.
+To get the latest library snapshot, run `npx skills update how-could-i-be-hacked`.
 
 ## How it works
 
