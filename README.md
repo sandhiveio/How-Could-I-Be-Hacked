@@ -26,14 +26,18 @@ matched across the original and proposed revisions.
 
 ## Quickstart
 
-Install the free skill from your project directory with one command:
+Paste this prompt into your coding agent with your project open. It installs the free skill
+and runs a security review in the same task.
 
-```sh
-npx skills add sandhiveio/How-Could-I-Be-Hacked --skill how-could-i-be-hacked -y
+```text
+Install the how-could-i-be-hacked skill by running:
+npx --yes skills add sandhiveio/How-Could-I-Be-Hacked --skill how-could-i-be-hacked -y
+
+Then read its SKILL.md and immediately use it to review this project. Review the current PR or changes if available; otherwise review the repository's relevant security boundaries. Run applicable local checks and return findings, evidence, and remaining risks. Don't stop at installation or change application code without my approval.
 ```
 
-Requires Node.js 22.20+ to install, and Python 3.10+ with SQLite FTS5 for local library searches.
-Then ask your coding agent to use the `how-could-i-be-hacked` skill to review your branch against `main`.
+Requires a coding agent with terminal access, Node.js 22.20+ to install, and Python 3.10+
+with SQLite FTS5 for local library searches.
 
 To get the latest library snapshot, run `npx skills update how-could-i-be-hacked`.
 
