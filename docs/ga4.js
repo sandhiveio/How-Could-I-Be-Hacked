@@ -1,4 +1,8 @@
 (() => {
+  // Temporarily disabled. Set to true to restore page views and click events.
+  const analyticsEnabled = false;
+  if (!analyticsEnabled) return;
+
   const origin = 'https://hci.sandhive.io';
   const measurementId = 'G-C0ZH1M1KK4';
 
