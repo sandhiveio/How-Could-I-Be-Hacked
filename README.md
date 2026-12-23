@@ -33,7 +33,7 @@ and runs a security review in the same task.
 Install the how-could-i-be-hacked skill by running:
 npx --yes skills add sandhiveio/How-Could-I-Be-Hacked --skill how-could-i-be-hacked -y
 
-Then read its SKILL.md and immediately use it to review this project. Review the current PR or changes if available; otherwise review the repository's relevant security boundaries. Run applicable local checks and return findings, evidence, and remaining risks. Don't stop at installation or change application code without my approval.
+Then read its SKILL.md. If no project is available, ask me which project to review after installation. Otherwise, immediately use the skill to review this project. Review the current PR or changes if available; otherwise review the repository's relevant security boundaries. Run applicable local checks and return findings, evidence, and remaining risks. Don't stop at installation or change application code without my approval.
 ```
 
 Requires a coding agent with terminal access, Node.js 22.20+ to install, and Python 3.10+
