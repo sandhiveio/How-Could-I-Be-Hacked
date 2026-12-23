@@ -116,13 +116,12 @@
       <div class="wrap install-grid">
         <div>
           <h2 id="install-title">Install the free skill.</h2>
-          <p class="lead">Clone the public repository and give your coding agent the path to the skill. The bundled search runs locally with Python and SQLite.</p>
-          <a class="text-link" href="https://github.com/sandhiveio/How-Could-I-Be-Hacked#getting-started">Open the full quickstart <span aria-hidden="true">↗</span></a>
+          <p class="lead">Run one command in your project to add the skill to your coding agent.</p>
+          <a class="text-link" href="https://github.com/sandhiveio/How-Could-I-Be-Hacked#quickstart">Open the full quickstart <span aria-hidden="true">↗</span></a>
         </div>
         <div class="setup">
-          <div class="setup-block"><div class="setup-title"><h3>Clone the repository</h3><button type="button" data-copy="clone" aria-label="Copy clone command">Copy</button></div><pre tabindex="0"><code id="clone">git clone https://github.com/sandhiveio/How-Could-I-Be-Hacked.git</code></pre></div>
-          <div class="setup-block"><div class="setup-title"><h3>Give your agent the skill</h3><button type="button" data-copy="prompt" aria-label="Copy agent prompt">Copy</button></div><pre class="prompt" tabindex="0"><code id="prompt">Read &lt;path-to-clone&gt;/skills/how-could-i-be-hacked/SKILL.md and use it to review this branch against main. Show what you checked beyond the existing tests, what needs fixing before merge, and what remains unverified.</code></pre></div>
-          <p class="setup-note">Use the absolute path to your clone. Requires Git and Python 3.10+ with SQLite FTS5.</p>
+          <div class="setup-block"><div class="setup-title"><h3>Install with Skills CLI</h3><button type="button" data-copy="install-command" aria-label="Copy install command">Copy</button></div><pre tabindex="0"><code id="install-command">npx skills add sandhiveio/How-Could-I-Be-Hacked --skill how-could-i-be-hacked -y</code></pre></div>
+          <p class="setup-note">Requires Node.js 22.20+ to install and Python 3.10+ with SQLite FTS5 to run local searches.</p>
           <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
         </div>
       </div>
