@@ -12,8 +12,9 @@ cover session cookie attributes (OWASP), default branch protection (OpenSSF), ca
 ownership after cancellation (OpenAI incident postmortem), webhook delivery idempotency
 (Stripe developer documentation), OAuth transaction binding (IETF RFC 9700), and row-level
 security under the application database role (PostgreSQL documentation), cross-account role
-delegation (AWS IAM documentation), and WebAuthn assertion validation (W3C). These are
-source-attributed suggestions, not executed reviews.
+delegation (AWS IAM documentation), WebAuthn assertion validation (W3C), recovery recipient
+binding (GitLab security release), and Pod Security Admission enforcement (Kubernetes documentation).
+These are source-attributed suggestions, not executed reviews.
 
 | Case | Review focus | Steps |
 | --- | --- | ---: |

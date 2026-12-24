@@ -130,5 +130,39 @@
       "id": "review-webauthn-assertion-validation",
       "text": "Use a local virtual authenticator or controlled verifier fixtures. Check that the server verifies the assertion signature using the registered credential, validates the expected ceremony type, challenge, allowed origin and relying party ID hash, and enforces user presence and required user verification. Confirm the credential resolves to the intended account and the challenge is bound to the active ceremony and cannot be reused after success. Each isolated validation failure must prevent session creation; a fresh valid assertion for an enrolled account must still succeed."
     }
+  },
+  {
+    "case_id": "gitlab-account-recovery-recipient-binding",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "GitLab security release",
+      "entry": "CVE-2023-7028 — password reset recipient verification",
+      "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-16-7-2-released/",
+      "supporting_reference": "https://cert.europa.eu/publications/security-advisories/2024-007/"
+    },
+    "surface": "Password recovery email recipient binding to verified account contacts",
+    "hint": "A PR changes password reset requests, email normalization, account lookup, or recovery notification routing.",
+    "candidate": {
+      "id": "review-account-recovery-recipient-binding",
+      "text": "In local fixtures with two synthetic accounts, an unverified contact and a fake mail transport, inspect how the recovery service resolves the account and selects notification recipients. Confirm that every recipient is taken from that account's eligible verified recovery contacts, with no notification or reset credential sent to unverified or unrelated recipients. Confirm that the reset credential applies only to its intended account and ordinary recovery through an eligible verified address succeeds."
+    }
+  },
+  {
+    "case_id": "kubernetes-pod-security-admission-enforcement",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "Kubernetes documentation",
+      "entry": "Pod Security Admission and Pod Security Standards",
+      "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/",
+      "supporting_reference": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+    },
+    "surface": "Kubernetes namespace Pod Security Admission enforcement and workload security contexts",
+    "hint": "A PR changes namespace labels, deployment manifests, admission exemptions or the security context of application workloads.",
+    "candidate": {
+      "id": "review-pod-security-admission-enforcement",
+      "text": "Inspect the effective namespace policy, policy version and authorized exemptions against the intended Pod Security Standard. Distinguish enforcement from warning and audit modes. In a disposable cluster or policy test harness, verify that compliant pod fixtures are admitted and fixtures that violate the selected isolation policy are rejected, including checks covering regular, init and ephemeral containers where applicable. Check pod admission for controller-created workloads as well as direct pod creation, and confirm that the intended application workload remains deployable."
+    }
   }
 ]
