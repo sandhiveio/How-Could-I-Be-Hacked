@@ -23,6 +23,34 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   });
 }
 
+const projectUtm = {
+  utm_source: 'hci.sandhive.io',
+  utm_medium: 'referral',
+  utm_campaign: 'security_reviews',
+};
+
+function withProjectUtm(href) {
+  const fragmentStart = href.indexOf('#');
+  const address = fragmentStart === -1 ? href : href.slice(0, fragmentStart);
+  const fragment = fragmentStart === -1 ? '' : href.slice(fragmentStart);
+  const queryStart = address.indexOf('?');
+  const query = queryStart === -1 ? '' : address.slice(queryStart + 1);
+  const existing = new URLSearchParams(query);
+  const additions = new URLSearchParams();
+
+  for (const [key, value] of Object.entries(projectUtm)) {
+    if (!existing.has(key)) additions.set(key, value);
+  }
+  if (!additions.size) return href;
+
+  const separator = queryStart === -1 ? '?' : query ? '&' : '';
+  return address + separator + additions + fragment;
+}
+
+for (const link of document.querySelectorAll('.report-heading a[href="https://github.com/pallets/itsdangerous/pull/442"]')) {
+  link.href = withProjectUtm(link.href);
+}
+
 const reviewed = document.querySelector('#reviewed-projects');
 if (reviewed) {
   const grid = reviewed.querySelector('.reviewed-grid');
@@ -32,6 +60,9 @@ if (reviewed) {
     { list: reviewed.querySelector('[data-review-websites]'), file: 'reviewed-websites.txt', repo: false },
     { list: reviewed.querySelector('[data-review-repositories]'), file: 'reviewed-repositories.txt', repo: true },
   ];
+  for (const { list } of groups) {
+    for (const link of list.querySelectorAll('a')) link.href = withProjectUtm(link.href);
+  }
   let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let visible = false;
   let hovering = false;
@@ -48,7 +79,7 @@ if (reviewed) {
         const item = group.items[group.position];
         group.position = (group.position + 1) % group.items.length;
         const label = group.repo ? item : item.replace(/^https?:\/\//, '').replace(/\/$/, '');
-        link.href = group.repo ? 'https://github.com/' + item : item;
+        link.href = withProjectUtm(group.repo ? 'https://github.com/' + item : item);
         const arrow = document.createElement('span');
         arrow.setAttribute('aria-hidden', 'true');
         arrow.textContent = '↗';
