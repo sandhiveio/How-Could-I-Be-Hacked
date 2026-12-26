@@ -164,5 +164,39 @@
       "id": "review-pod-security-admission-enforcement",
       "text": "Inspect the effective namespace policy, policy version and authorized exemptions against the intended Pod Security Standard. Distinguish enforcement from warning and audit modes. In a disposable cluster or policy test harness, verify that compliant pod fixtures are admitted and fixtures that violate the selected isolation policy are rejected, including checks covering regular, init and ephemeral containers where applicable. Check pod admission for controller-created workloads as well as direct pod creation, and confirm that the intended application workload remains deployable."
     }
+  },
+  {
+    "case_id": "msrc-cross-window-message-origin",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "Microsoft Security Response Center",
+      "entry": "PostMessaged and Compromised — cross-window token exposure and origin validation",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2025/08/postmessaged-and-compromised",
+      "supporting_reference": "https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage#security_concerns"
+    },
+    "surface": "Browser cross-window postMessage sender and recipient origin validation",
+    "hint": "A PR changes an iframe or popup integration, message event handlers, or sensitive data passed between browser windows.",
+    "candidate": {
+      "id": "review-cross-window-message-origin",
+      "text": "Review both message directions using local browser fixtures with trusted and untrusted origins and synthetic data. Confirm outbound sensitive messages use the intended exact target origin, and incoming handlers check the sender origin, expected window where relevant, and message schema before accepting data or changing application state. Verify unexpected origins or malformed messages have no authorized effect and the intended integration still exchanges valid messages."
+    }
+  },
+  {
+    "case_id": "docker-build-secret-persistence",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "Docker Build documentation",
+      "entry": "Build secrets and build-time variable exposure",
+      "url": "https://docs.docker.com/build/building/secrets/",
+      "supporting_reference": "https://docs.docker.com/build/building/variables/"
+    },
+    "surface": "Docker build-time credential handling and secret persistence in image layers and metadata",
+    "hint": "A PR changes a Dockerfile, BuildKit invocation, registry authentication, private dependency fetching, or build artifact export.",
+    "candidate": {
+      "id": "review-build-secret-persistence",
+      "text": "Inspect build configuration for the intended temporary secret mount or SSH mount and ensure build-only credentials are not persisted in files or build arguments. Use an isolated build with a unique synthetic marker instead of real credentials; confirm the build step can consume the marker when needed, then verify its absence from exported image layers, environment and history, published build metadata or attestations, and captured build logs. Ordinary credential-free build inputs must remain functional."
+    }
   }
 ]
