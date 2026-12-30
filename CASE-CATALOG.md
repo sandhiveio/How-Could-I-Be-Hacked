@@ -14,7 +14,9 @@ ownership after cancellation (OpenAI incident postmortem), webhook delivery idem
 security under the application database role (PostgreSQL documentation), cross-account role
 delegation (AWS IAM documentation), WebAuthn assertion validation (W3C), recovery recipient
 binding (GitLab security release), Pod Security Admission enforcement (Kubernetes documentation),
-cross-window message origin validation (MSRC), and build secret persistence (Docker documentation).
+cross-window message origin validation (MSRC), build secret persistence (Docker documentation),
+shared HTTP cache privacy (Valve), TLS service identity (IETF RFC 9525), update metadata freshness
+(The Update Framework), and CSV formula safety (MITRE CWE-1236).
 These are source-attributed suggestions, not executed reviews.
 
 | Case | Review focus | Steps |

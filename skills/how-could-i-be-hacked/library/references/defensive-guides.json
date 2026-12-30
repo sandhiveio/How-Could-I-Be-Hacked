@@ -198,5 +198,70 @@
       "id": "review-build-secret-persistence",
       "text": "Inspect build configuration for the intended temporary secret mount or SSH mount and ensure build-only credentials are not persisted in files or build arguments. Use an isolated build with a unique synthetic marker instead of real credentials; confirm the build step can consume the marker when needed, then verify its absence from exported image layers, environment and history, published build metadata or attestations, and captured build logs. Ordinary credential-free build inputs must remain functional."
     }
+  },
+  {
+    "case_id": "valve-http-shared-cache-privacy",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "Valve Steam Blog",
+      "entry": "Update on Christmas Issues — December 30, 2015",
+      "url": "https://store.steampowered.com/news/posts/?enddate=1451694899&feed=steam_blog",
+      "supporting_reference": "https://www.rfc-editor.org/rfc/rfc9111.html#section-3.5"
+    },
+    "surface": "HTTP shared cache privacy across CDN, reverse proxy and authenticated responses",
+    "hint": "A PR changes HTTP cache headers, reverse proxy or CDN caching rules, especially for authenticated or personalized routes.",
+    "candidate": {
+      "id": "review-http-shared-cache-privacy",
+      "text": "Use a disposable application and shared-cache fixture with two synthetic accounts and distinct response markers. Inspect the effective cache rules and response directives for authenticated pages, including cookie-authenticated requests. Confirm private account responses cannot be stored or served by the shared cache under the intended policy, that no account-specific data appears in responses for another account or an anonymous session, and that deliberately public content can still be cached. Include origin and edge configuration in the review rather than relying on application headers alone."
+    }
+  },
+  {
+    "case_id": "ietf-tls-service-identity-verification",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "IETF RFC 9525",
+      "entry": "Section 6 — Verifying Service Identity",
+      "url": "https://www.rfc-editor.org/rfc/rfc9525.html#section-6"
+    },
+    "surface": "TLS client certificate trust and service identity verification using the expected hostname",
+    "hint": "A PR changes TLS transport, custom certificate authorities, endpoint discovery, or client certificate verification settings.",
+    "candidate": {
+      "id": "review-tls-service-identity-verification",
+      "text": "Use local TLS server fixtures and a dedicated test certificate authority. Confirm the client independently validates both the certificate chain and the expected service identity derived from its trusted endpoint configuration, using the appropriate subject alternative name. Verify that an untrusted certificate, an expired certificate, or a trusted certificate for a different service fails verification without a silent insecure retry. A valid certificate for the intended service must connect successfully."
+    }
+  },
+  {
+    "case_id": "tuf-update-metadata-freshness",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "The Update Framework specification",
+      "entry": "Update workflow — timestamp and snapshot metadata rollback and freeze checks",
+      "url": "https://theupdateframework.github.io/specification/latest/"
+    },
+    "surface": "Signed software update metadata freshness, version rollback protection and persistence",
+    "hint": "A PR changes a TUF-compatible update client, trusted metadata storage, timestamp or snapshot verification, or software update retry behavior.",
+    "candidate": {
+      "id": "review-update-metadata-freshness",
+      "text": "Use a local update repository with test signing keys, a controlled clock, and previously trusted metadata. Verify that stale metadata, a version older than trusted state, and metadata inconsistent with its trusted parent do not authorize an update even when signatures are valid. Confirm trusted version state survives client restart and unsuccessful checks do not replace it with less trustworthy state. A fresh, correctly signed and consistent metadata set with an authorized target must continue through the ordinary update workflow."
+    }
+  },
+  {
+    "case_id": "mitre-csv-spreadsheet-formula-safety",
+    "kind": "reference_case",
+    "evidence_status": "reference_only",
+    "source": {
+      "name": "MITRE CWE",
+      "entry": "CWE-1236 — Improper Neutralization of Formula Elements in a CSV File",
+      "url": "https://cwe.mitre.org/data/definitions/1236.html"
+    },
+    "surface": "CSV spreadsheet export formula safety and untrusted text cell encoding",
+    "hint": "A PR changes CSV generation, spreadsheet downloads, or reporting of user-supplied text fields.",
+    "candidate": {
+      "id": "review-csv-spreadsheet-formula-safety",
+      "text": "Use an isolated export fixture containing synthetic user-controlled text, formula-like prefixes, delimiters, quotes and line breaks. Inspect how each untrusted field is serialized and interpreted by the supported spreadsheet importers. Confirm it remains literal text rather than an executable formula and that the exported row and column structure remains intact. Do not assume CSV quoting alone controls formula evaluation; document the chosen text representation and verify normal values and intentionally supported typed columns still import correctly."
+    }
   }
 ]
